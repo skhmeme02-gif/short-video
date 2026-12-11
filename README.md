@@ -10,6 +10,8 @@ Designed from the ground up to be **model-agnostic** — including compact local
 
 ## Retro-PS2 Comedy Shorts — Babylon.js 9.39 + OpenSCAD (12 Episodes)
 
+> **▶ Watch & Download All 24 Shorts Live in Browser (GitHub Pages):** https://skhmeme02-gif.github.io/short-video/
+
 ![PS2 Viral Shorts 10-Pack](docs/viral_10pack_grid.jpg)
 
 Powered by **Babylon.js 9.39 + compiled OpenSCAD CSG STLs (`assets/scad/*.scad` → `web/assets/**/*.stl`) + `ReflectionProbe` IBL + linear-space PBR + `DefaultRenderingPipeline` HDR bloom/FXAA/sharpen + 33³ `.cube` film LUT (`src/grade.py`)**:
