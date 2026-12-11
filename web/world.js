@@ -89,7 +89,10 @@ export function part(geo, mat, ol = 0.015, o = {}) {
   m.castShadow = o.cast ?? true;
   m.receiveShadow = o.receive ?? false;
   g.add(m);
-  if (ol > 0) g.add(new THREE.Mesh(geo, ink(ol, o.ink)));
+  if (ol > 0) {
+    const og = geo.getAttribute('uv') ? smooth(geo.clone()) : geo;
+    g.add(new THREE.Mesh(og, ink(ol, o.ink)));
+  }
   g.userData.mesh = m;
   return g;
 }
@@ -715,106 +718,346 @@ export class World {
   }
 }
 
-// ---------------- Hiker -----------------
+// ---------------- Studio Cel-Shaded Hiker Rig -----------------
+function hashBlink(seed, i) {
+  const x = Math.sin(seed * 127.1 + i * 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+export function blinkAtTime(t, fps = 24, seed = 7) {
+  const f = t * fps;
+  let nextBlink = 20 + hashBlink(seed, 0) * 44;
+  let i = 1;
+  while (nextBlink + 5 < f) nextBlink += 60 + hashBlink(seed, i++) * 52;
+  const d = f - nextBlink;
+  return d >= 0 && d < 5 ? Math.sin((d / 5) * Math.PI) : 0;
+}
+
 export class Hiker {
   constructor() {
     const C = {
-      skin: toon('#c98d63'), shirt: toon('#3f8b5b'), pants: toon('#d9caa0'), boot: toon('#7a4a2b'),
-      hat: toon('#c9a26a'), band: toon('#5e3f28'), beard: toon('#4b2f22'), pack: toon('#e0662c'), strap: toon('#3b3633'),
+      skin: toon('#d99b6c', { flat: false }),
+      skinDark: toon('#bf7f52', { flat: false }),
+      blush: toon('#e67a6b', { flat: false }),
+      shirt: toon('#3b8a5a', { flat: false }),
+      shirtTrim: toon('#2d6c45', { flat: false }),
+      pants: toon('#d8c79d', { flat: false }),
+      belt: toon('#573923', { flat: false }),
+      brass: toon('#e8b83c', { flat: false }),
+      boot: toon('#7b4929', { flat: false }),
+      sole: toon('#31251f', { flat: false }),
+      hat: toon('#cfa56a', { flat: false }),
+      band: toon('#5c3c24', { flat: false }),
+      beard: toon('#4b2e20', { flat: false }),
+      pack: toon('#e2642a', { flat: false }),
+      packTrim: toon('#b8491b', { flat: false }),
+      bedroll: toon('#6ca4b5', { flat: false }),
+      bottle: toon('#4ea9d6', { flat: false }),
+      strap: toon('#38322e', { flat: false }),
+      sclera: toon('#ffffff', { flat: false }),
+      pupil: new THREE.MeshBasicMaterial({ color: '#1b1310' }),
+      glint: new THREE.MeshBasicMaterial({ color: '#ffffff' }),
+      mouth: new THREE.MeshBasicMaterial({ color: '#3b1c17' }),
     };
     this.C = C;
-    const cap = (r, len) => smooth(new THREE.CapsuleGeometry(r, len, 3, 8).translate(0, -len / 2, 0));
+    const cap = (r, len) => smooth(new THREE.CapsuleGeometry(r, len, 5, 12).translate(0, -len / 2, 0));
+
     this.root = new THREE.Group();
-    this.pivot = new THREE.Group(); // allows roll around a rope
+    this.pivot = new THREE.Group();
     this.root.add(this.pivot);
     this.body = new THREE.Group();
     this.pivot.add(this.body);
+
+    // Pelvis + belt + buckle
     const pelvis = new THREE.Group(); pelvis.position.y = 0.92; this.body.add(pelvis); this.pelvis = pelvis;
+    const hipGeo = smooth(new THREE.CylinderGeometry(0.185, 0.175, 0.17, 16));
+    const hipBand = part(hipGeo, C.pants, 0.015); hipBand.scale.set(1.06, 1, 0.80); pelvis.add(hipBand);
+    const belt = part(smooth(new THREE.CylinderGeometry(0.194, 0.194, 0.055, 16)), C.belt, 0.01);
+    belt.scale.set(1.06, 1, 0.81); belt.position.y = 0.055; pelvis.add(belt);
+    const buckle = part(smooth(new THREE.BoxGeometry(0.075, 0.068, 0.03)), C.brass, 0.008);
+    buckle.position.set(0, 0.055, 0.155); pelvis.add(buckle);
+
+    // Articulated legs with rolled pant cuffs + sculpted chunky hiking boots
     const mkLeg = (sx) => {
-      const hip = new THREE.Group(); hip.position.set(sx * 0.1, 0, 0); pelvis.add(hip);
-      hip.add(part(cap(0.075, 0.38), C.pants, 0.014));
-      const knee = new THREE.Group(); knee.position.y = -0.45; hip.add(knee);
-      knee.add(part(cap(0.065, 0.36), C.pants, 0.014));
-      const boot = part(smooth(new THREE.BoxGeometry(0.13, 0.1, 0.24)), C.boot, 0.014);
-      boot.position.set(0, -0.42, 0.04); knee.add(boot);
+      const hip = new THREE.Group(); hip.position.set(sx * 0.105, -0.02, 0); pelvis.add(hip);
+      hip.add(part(cap(0.082, 0.36), C.pants, 0.014));
+      const knee = new THREE.Group(); knee.position.y = -0.43; hip.add(knee);
+      knee.add(part(cap(0.072, 0.33), C.pants, 0.014));
+      // Rolled cuff above boot
+      const cuff = part(smooth(new THREE.CylinderGeometry(0.082, 0.084, 0.06, 12)), C.pants, 0.012);
+      cuff.position.y = -0.34; knee.add(cuff);
+      // Chunky hiking boot: ankle shaft + rounded toe box + dark rubber tread sole
+      const bootGrp = new THREE.Group(); bootGrp.position.set(0, -0.41, 0.02);
+      const ankle = part(smooth(new THREE.CylinderGeometry(0.068, 0.078, 0.11, 12)), C.boot, 0.013);
+      ankle.position.y = 0.03;
+      const toe = part(smooth(new THREE.SphereGeometry(0.084, 12, 10)), C.boot, 0.013);
+      toe.scale.set(0.95, 0.68, 1.48); toe.position.set(0, -0.02, 0.06);
+      const sole = part(smooth(new THREE.BoxGeometry(0.142, 0.038, 0.22)), C.sole, 0.009);
+      sole.position.set(0, -0.066, 0.052);
+      bootGrp.add(ankle, toe, sole);
+      knee.add(bootGrp);
       return { hip, knee };
     };
     this.legL = mkLeg(1); this.legR = mkLeg(-1);
+
+    // Sculpted LatheGeometry torso (broad shoulders, tapered waist, henley collar + buttons)
     const spine = new THREE.Group(); pelvis.add(spine); this.spine = spine;
-    const torso = part(smooth(new THREE.CapsuleGeometry(0.17, 0.32, 3, 10).translate(0, 0.3, 0)), C.shirt, 0.016);
-    torso.scale.set(1.05, 1, 0.75);
+    const torsoPts = [
+      new THREE.Vector2(0.01, 0.02), new THREE.Vector2(0.175, 0.05),
+      new THREE.Vector2(0.168, 0.22), new THREE.Vector2(0.205, 0.44),
+      new THREE.Vector2(0.215, 0.56), new THREE.Vector2(0.155, 0.62), new THREE.Vector2(0.06, 0.64),
+    ];
+    const torso = part(smooth(new THREE.LatheGeometry(torsoPts, 20)), C.shirt, 0.016);
+    torso.scale.set(1.06, 1, 0.78);
     spine.add(torso);
-    const hipBand = part(smooth(new THREE.CylinderGeometry(0.17, 0.17, 0.14, 10)), C.pants, 0.014);
-    hipBand.scale.set(1.05, 1, 0.78); spine.add(hipBand);
-    this.pack = new THREE.Group();
-    const pk = part(smooth(new THREE.BoxGeometry(0.36, 0.48, 0.2)), C.pack, 0.016);
-    pk.position.set(0, 0.0, 0); this.pack.add(pk);
-    const flap = part(smooth(new THREE.BoxGeometry(0.34, 0.1, 0.22)), C.pack, 0.014); flap.position.y = 0.26; this.pack.add(flap);
-    this.pack.position.set(0, 0.36, -0.2);
-    spine.add(this.pack);
-    for (const sx of [-1, 1]) {
-      const st = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.42, 0.03), C.strap);
-      st.position.set(sx * 0.1, 0.36, 0.14); spine.add(st);
+    // Collar + henley placket & buttons
+    const collar = part(smooth(new THREE.TorusGeometry(0.095, 0.026, 8, 16)), C.shirtTrim, 0.01);
+    collar.rotation.x = Math.PI / 2; collar.position.set(0, 0.62, 0.01); spine.add(collar);
+    const neck = part(smooth(new THREE.CylinderGeometry(0.068, 0.076, 0.14, 12)), C.skin, 0.012);
+    neck.position.y = 0.67; spine.add(neck);
+    for (const by of [0.54, 0.46]) {
+      const btn = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), C.pants);
+      btn.position.set(0, by, 0.165); spine.add(btn);
     }
+
+    // Detailed beveled hiking backpack with top bedroll, front pocket, brass clips & side water bottle
+    this.pack = new THREE.Group();
+    const pShape = new THREE.Shape();
+    const rRect = (s, w, h, r) => {
+      s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
+      s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
+      s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
+      s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+    };
+    rRect(pShape, 0.36, 0.48, 0.08);
+    const pkGeo = smooth(new THREE.ExtrudeGeometry(pShape, { depth: 0.18, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2 }).translate(0, 0, -0.09));
+    this.pack.add(part(pkGeo, C.pack, 0.015));
+    const pocket = part(smooth(new THREE.BoxGeometry(0.26, 0.20, 0.08)), C.packTrim, 0.012);
+    pocket.position.set(0, -0.08, -0.12); this.pack.add(pocket);
+    const lid = part(smooth(new THREE.BoxGeometry(0.36, 0.10, 0.22)), C.packTrim, 0.013);
+    lid.position.set(0, 0.25, -0.01); this.pack.add(lid);
+    // Rolled sleeping pad on top of backpack
+    const bedroll = part(smooth(new THREE.CylinderGeometry(0.068, 0.068, 0.42, 12)), C.bedroll, 0.012);
+    bedroll.rotation.z = Math.PI / 2; bedroll.position.set(0, 0.35, -0.01); this.pack.add(bedroll);
+    // Side water bottle
+    const bottle = part(smooth(new THREE.CylinderGeometry(0.042, 0.044, 0.18, 10)), C.bottle, 0.01);
+    bottle.position.set(0.22, -0.06, 0); this.pack.add(bottle);
+    for (const sx of [-0.1, 0.1]) {
+      const clip = part(smooth(new THREE.BoxGeometry(0.036, 0.042, 0.025)), C.brass, 0.006);
+      clip.position.set(sx, 0.16, -0.13); this.pack.add(clip);
+    }
+    this.pack.position.set(0, 0.35, -0.23);
+    spine.add(this.pack);
+
+    // Padded contoured backpack straps over shoulders
+    for (const sx of [-1, 1]) {
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(sx * 0.12, 0.14, -0.13),
+        new THREE.Vector3(sx * 0.135, 0.42, 0.165),
+        new THREE.Vector3(sx * 0.135, 0.61, 0.05),
+        new THREE.Vector3(sx * 0.12, 0.56, -0.15),
+      ]);
+      spine.add(part(new THREE.TubeGeometry(curve, 16, 0.026, 6, false), C.strap, 0.008));
+    }
+
+    // Articulated arms with rounded green shoulder caps, cuffed short sleeves & sculpted mitten hands
     const mkArm = (sx) => {
-      const sh = new THREE.Group(); sh.position.set(sx * 0.23, 0.53, 0); spine.add(sh);
-      sh.add(part(cap(0.06, 0.24), C.shirt, 0.013));
-      const el = new THREE.Group(); el.position.y = -0.29; sh.add(el);
-      el.add(part(cap(0.05, 0.22), C.skin, 0.012));
-      const hand = part(smooth(new THREE.IcosahedronGeometry(0.06, 1)), C.skin, 0.01); hand.position.y = -0.3; el.add(hand);
+      const sh = new THREE.Group(); sh.position.set(sx * 0.24, 0.55, 0); spine.add(sh);
+      const shCap = part(smooth(new THREE.SphereGeometry(0.078, 12, 10)), C.shirt, 0.013);
+      shCap.position.y = 0.01;
+      const sleeve = part(smooth(new THREE.CylinderGeometry(0.074, 0.082, 0.20, 12).translate(0, -0.09, 0)), C.shirt, 0.013);
+      sh.add(shCap, sleeve);
+      const uArm = part(cap(0.056, 0.17), C.skin, 0.012);
+      uArm.position.y = -0.07;
+      sh.add(uArm);
+      const el = new THREE.Group(); el.position.y = -0.27; sh.add(el);
+      el.add(part(cap(0.050, 0.22), C.skin, 0.012));
+      const hand = new THREE.Group(); hand.position.y = -0.28;
+      const palm = part(smooth(new THREE.SphereGeometry(0.062, 10, 8)), C.skin, 0.011);
+      palm.scale.set(0.85, 1.15, 0.68);
+      const thumb = part(smooth(new THREE.SphereGeometry(0.028, 8, 6)), C.skin, 0.008);
+      thumb.position.set(-sx * 0.042, 0.015, 0.032);
+      hand.add(palm, thumb);
+      el.add(hand);
       return { sh, el };
     };
     this.armL = mkArm(1); this.armR = mkArm(-1);
-    const head = new THREE.Group(); head.position.y = 0.7; spine.add(head); this.head = head;
-    const hs = part(smooth(new THREE.IcosahedronGeometry(0.135, 2)), C.skin, 0.015); hs.position.y = 0.06; head.add(hs);
-    const beard = part(smooth(new THREE.IcosahedronGeometry(0.12, 1)), C.beard, 0.012);
-    beard.scale.set(1.05, 0.75, 0.7); beard.position.set(0, -0.01, 0.06); head.add(beard);
-    const nose = new THREE.Mesh(smooth(new THREE.IcosahedronGeometry(0.03, 0)), C.skin); nose.position.set(0, 0.06, 0.135); head.add(nose);
+
+    // Sculpted expressive cartoon head + ears + eyes + eyelids + curved eyebrows + beard + explorer hat
+    const head = new THREE.Group(); head.position.y = 0.76; spine.add(head); this.head = head;
+    const headMesh = part(smooth(new THREE.SphereGeometry(0.158, 22, 16)), C.skin, 0.015);
+    headMesh.scale.set(0.96, 1.06, 0.96); headMesh.position.y = 0.07; head.add(headMesh);
+
+    // Ears
     for (const sx of [-1, 1]) {
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.014, 6, 6), new THREE.MeshBasicMaterial({ color: '#1d1410' }));
-      eye.position.set(sx * 0.048, 0.095, 0.122); head.add(eye);
+      const ear = part(smooth(new THREE.SphereGeometry(0.042, 10, 8)), C.skin, 0.01);
+      ear.scale.set(0.55, 1.0, 0.78); ear.position.set(sx * 0.152, 0.068, -0.01);
+      head.add(ear);
     }
-    const brim = part(new THREE.CylinderGeometry(0.27, 0.27, 0.02, 20), C.hat, 0.012); brim.position.y = 0.17; head.add(brim);
-    const crown = part(smooth(new THREE.CylinderGeometry(0.12, 0.145, 0.13, 14)), C.hat, 0.013); crown.position.y = 0.24; head.add(crown);
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.148, 0.148, 0.035, 14), C.band); band.position.y = 0.195; head.add(band);
+
+    // Back/side hair peeking neatly under hat
+    const hair = part(smooth(new THREE.SphereGeometry(0.162, 16, 12)), C.beard, 0.013);
+    hair.scale.set(0.98, 0.88, 0.92); hair.position.set(0, 0.10, -0.035); head.add(hair);
+
+    // Sculpted rounded beard & mustache wrapping jaw cleanly
+    const beard = part(smooth(new THREE.SphereGeometry(0.142, 16, 12)), C.beard, 0.013);
+    beard.scale.set(0.98, 0.74, 0.78); beard.position.set(0, -0.016, 0.036); head.add(beard);
+    const stache = part(smooth(new THREE.CapsuleGeometry(0.024, 0.076, 4, 8).rotateZ(Math.PI / 2)), C.beard, 0.007);
+    stache.position.set(0, 0.026, 0.144); head.add(stache);
+
+    // Expressive animated mouth seated cleanly in front of beard under mustache
+    this.mouth = new THREE.Mesh(new THREE.SphereGeometry(0.025, 10, 8), C.mouth);
+    this.mouth.scale.set(1.15, 0.55, 0.45);
+    this.mouth.position.set(0, -0.004, 0.144);
+    head.add(this.mouth);
+
+    // Nose & soft cheek blush flush with cheek contour
+    const nose = part(smooth(new THREE.SphereGeometry(0.029, 10, 8)), C.skinDark, 0.008);
+    nose.scale.set(0.92, 0.88, 1.15); nose.position.set(0, 0.062, 0.156); head.add(nose);
+    for (const sx of [-1, 1]) {
+      const blush = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 8), C.blush);
+      blush.scale.set(1.12, 0.72, 0.32);
+      blush.position.set(sx * 0.086, 0.056, 0.119);
+      blush.rotation.y = sx * 0.52;
+      head.add(blush);
+    }
+
+    // Expressive Cartoon Eyes (white sclera + dark pupil + crisp sparkle catchlight + enclosing eyelids)
+    this.eyes = [];
+    this.brows = [];
+    for (const sx of [-1, 1]) {
+      const eyeGrp = new THREE.Group();
+      eyeGrp.position.set(sx * 0.054, 0.104, 0.126);
+      eyeGrp.rotation.y = sx * 0.22;
+      const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.033, 12, 10), C.sclera);
+      sclera.scale.set(0.95, 1.15, 0.65);
+      const pupilGrp = new THREE.Group();
+      const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.019, 10, 8), C.pupil);
+      pupil.position.z = 0.015; pupil.scale.set(1, 1.1, 0.55);
+      const glint = new THREE.Mesh(new THREE.SphereGeometry(0.007, 6, 6), C.glint);
+      glint.position.set(0.006, 0.007, 0.0252); glint.scale.set(1, 1, 0.30);
+      pupilGrp.add(pupil, glint);
+      // Eyelid cap cleanly enclosing sclera & catchlight during blinks
+      const upperLid = new THREE.Mesh(
+        new THREE.SphereGeometry(0.037, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.58),
+        C.skin
+      );
+      upperLid.scale.set(1.03, 1.18, 0.86);
+      upperLid.visible = false;
+      eyeGrp.add(sclera, pupilGrp, upperLid);
+      head.add(eyeGrp);
+      this.eyes.push({ pupilGrp, upperLid });
+
+      // Curved TubeGeometry expressive eyebrow seated snugly on brow ridge
+      const bCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.026, -0.004, 0),
+        new THREE.Vector3(0, 0.010, 0.008),
+        new THREE.Vector3(0.026, -0.003, 0),
+      ]);
+      const brow = part(new THREE.TubeGeometry(bCurve, 8, 0.009, 6, false), C.beard, 0.004);
+      brow.position.set(sx * 0.054, 0.150, 0.123);
+      brow.rotation.y = sx * 0.22;
+      head.add(brow);
+      this.brows.push({ brow, sx });
+    }
+
+    // Explorer Sun Hat: curved wavy brim + contoured indented crown + leather band + brass buckle
+    const hatGrp = new THREE.Group(); hatGrp.position.y = 0.194; hatGrp.rotation.x = -0.10;
+    const brimGeo = smooth(new THREE.CylinderGeometry(0.30, 0.31, 0.022, 24));
+    const bp = brimGeo.attributes.position;
+    for (let i = 0; i < bp.count; i++) {
+      const x = bp.getX(i), z = bp.getZ(i), r = Math.hypot(x, z);
+      if (r > 0.14) bp.setY(i, bp.getY(i) - 0.022 * Math.pow((r - 0.14) / 0.17, 1.6) + 0.014 * Math.cos(Math.atan2(z, x) * 2));
+    }
+    brimGeo.computeVertexNormals();
+    hatGrp.add(part(brimGeo, C.hat, 0.012));
+    const crownPts = [
+      new THREE.Vector2(0.155, 0), new THREE.Vector2(0.152, 0.05),
+      new THREE.Vector2(0.136, 0.125), new THREE.Vector2(0.095, 0.148), new THREE.Vector2(0.005, 0.138),
+    ];
+    hatGrp.add(part(smooth(new THREE.LatheGeometry(crownPts, 20)), C.hat, 0.013));
+    const band = part(smooth(new THREE.CylinderGeometry(0.154, 0.158, 0.036, 20)), C.band, 0.006);
+    band.position.y = 0.028; hatGrp.add(band);
+    const hBuckle = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.036, 0.02), C.brass);
+    hBuckle.position.set(0.145, 0.028, 0.065); hBuckle.rotation.y = 1.1; hatGrp.add(hBuckle);
+    head.add(hatGrp);
   }
 
-  // pose: { x,y,z, rotY, lean, roll, hipL,hipR,kneeL,kneeR,hipLZ,hipRZ, shL,shR,shLZ,shRZ,elL,elR, headX, headY, bob, pivotRoll }
+  // pose: { x,y,z, rotY, lean, roll, hipL,hipR,kneeL,kneeR,hipLZ,hipRZ, shL,shR,shLZ,shRZ,elL,elR,
+  //         headX, headY, bob, pivotRoll, pivotRollZ, pack, squash, blink, expr ('neutral'|'shock'|'happy'|'strain'), t }
   pose(p) {
     const d = (k, v = 0) => (p[k] ?? v);
     this.root.position.set(d('x'), d('y') + d('bob'), d('z'));
     this.root.rotation.set(0, d('rotY'), 0);
     this.pivot.rotation.set(d('pivotRoll'), 0, d('pivotRollZ'));
     this.body.position.y = d('bodyY');
+
+    // Ground-pivot volume-preserving squash & stretch + subtle breathing
+    const t = d('t', 0);
+    const sq = d('squash', 1.0) + (t ? Math.sin(t * 3.1) * 0.014 : 0);
+    const inv = 1 / Math.sqrt(Math.max(0.65, sq));
+    this.body.scale.set(inv, sq, inv);
+
     this.pelvis.rotation.set(0, 0, d('roll'));
     this.spine.rotation.set(d('lean', 0.05), d('twist'), 0);
     this.legL.hip.rotation.set(d('hipL'), 0, d('hipLZ'));
     this.legR.hip.rotation.set(d('hipR'), 0, d('hipRZ'));
     this.legL.knee.rotation.set(d('kneeL'), 0, 0);
     this.legR.knee.rotation.set(d('kneeR'), 0, 0);
-    this.armL.sh.rotation.set(d('shL'), 0, d('shLZ', 0.12));
-    this.armR.sh.rotation.set(d('shR'), 0, d('shRZ', -0.12));
-    this.armL.el.rotation.set(d('elL', -0.15), 0, 0);
-    this.armR.el.rotation.set(d('elR', -0.15), 0, 0);
-    this.head.rotation.set(d('headX'), d('headY'), 0);
+    this.armL.sh.rotation.set(d('shL'), 0, d('shLZ', 0.14));
+    this.armR.sh.rotation.set(d('shR'), 0, d('shRZ', -0.14));
+    this.armL.el.rotation.set(d('elL', -0.18), 0, 0);
+    this.armR.el.rotation.set(d('elR', -0.18), 0, 0);
+    this.head.rotation.set(d('headX'), d('headY'), d('headZ'));
     this.pack.scale.setScalar(d('pack', 1));
+
+    // Expressive eyes, blinking & eyebrows
+    const expr = d('expr', 'neutral');
+    const blink = p.blink ?? (t ? blinkAtTime(t, 24, 7) : 0);
+    for (const { pupilGrp, upperLid } of this.eyes) {
+      if (expr === 'shock') {
+        pupilGrp.scale.set(0.62, 0.62, 1.0); // keep Z=1 so pupils never sink inside sclera!
+        upperLid.visible = false;
+      } else {
+        pupilGrp.scale.set(1, 1, 1);
+        const shut = expr === 'strain' ? Math.max(0.55, blink) : blink;
+        upperLid.visible = shut > 0.12;
+        upperLid.rotation.x = -0.6 + shut * 0.95;
+      }
+    }
+    for (const { brow, sx } of this.brows) {
+      brow.position.y = expr === 'shock' ? 0.166 : expr === 'happy' ? 0.158 : 0.152;
+      brow.rotation.z = expr === 'strain' ? -sx * 0.34 : expr === 'shock' ? sx * 0.22 : 0;
+    }
+    if (expr === 'shock') this.mouth.scale.set(1.1, 1.65, 0.55);
+    else if (expr === 'happy') this.mouth.scale.set(1.6, 0.95, 0.50);
+    else if (expr === 'strain') this.mouth.scale.set(1.3, 0.42, 0.45);
+    else this.mouth.scale.set(0.95, 0.48, 0.45);
+
     this.root.visible = p.visible !== false;
   }
 }
 
-// pose helpers
+// pose helpers (now pass `t` automatically for organic breathing & natural eye blinking!)
 export function walkPose(phase, base = {}) {
   const s = Math.sin(phase), c = Math.cos(phase);
   return {
-    hipL: -0.5 * s, hipR: 0.5 * s,
-    kneeL: 0.15 + 0.55 * Math.max(0, c), kneeR: 0.15 + 0.55 * Math.max(0, -c),
-    shL: 0.35 * s, shR: -0.35 * s, elL: -0.35, elR: -0.35,
-    bob: 0.035 * Math.abs(c), lean: 0.1,
+    t: phase * 0.16,
+    hipL: -0.52 * s, hipR: 0.52 * s,
+    kneeL: 0.16 + 0.56 * Math.max(0, c), kneeR: 0.16 + 0.56 * Math.max(0, -c),
+    shL: 0.38 * s, shR: -0.38 * s, elL: -0.38, elR: -0.38,
+    bob: 0.038 * Math.abs(c), lean: 0.11, twist: -0.09 * s,
     ...base,
   };
 }
 export function standPose(t, base = {}) {
   const b = Math.sin(t * 2.4);
-  return { shLZ: 0.12 + 0.02 * b, shRZ: -0.12 - 0.02 * b, lean: 0.04 + 0.01 * b, headX: 0.02 * Math.sin(t * 1.3), kneeL: 0.04, kneeR: 0.04, ...base };
+  return {
+    t,
+    shLZ: 0.14 + 0.025 * b, shRZ: -0.14 - 0.025 * b,
+    lean: 0.04 + 0.012 * b, headX: 0.025 * Math.sin(t * 1.3),
+    headY: 0.06 * Math.sin(t * 0.85),
+    kneeL: 0.05, kneeR: 0.05,
+    ...base,
+  };
 }
 export const holdRopes = { shLZ: 0.62, shRZ: -0.62, shL: -0.25, shR: -0.25, elL: -0.35, elR: -0.35 };

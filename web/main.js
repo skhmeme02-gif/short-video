@@ -17,25 +17,29 @@ renderer.setSize(RW, RH);
 renderer.toneMapping = THREE.NoToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = SHADOW;
-renderer.shadowMap.type = THREE.BasicShadowMap;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 let SKY = new THREE.Color('#dfe5cc');
 const SKY_WARM = new THREE.Color('#f5c6a5');
 scene.background = SKY.clone();
-scene.fog = new THREE.Fog(SKY.clone(), 42, 165);
-const camera = new THREE.PerspectiveCamera(50, 9 / 16, 0.05, 400);
+scene.fog = new THREE.Fog(SKY.clone(), 46, 175);
+const camera = new THREE.PerspectiveCamera(50, 9 / 16, 0.05, 420);
 
-const hemi = new THREE.HemisphereLight('#fff6e0', '#8a7a5a', 1.25);
+const hemi = new THREE.HemisphereLight('#f2f8ff', '#8f7d5b', 1.15);
 scene.add(hemi);
-const sun = new THREE.DirectionalLight('#fff3dc', 2.1);
+const sun = new THREE.DirectionalLight('#fff2d6', 2.05);
 sun.castShadow = true;
-sun.shadow.mapSize.set(512, 512);
+sun.shadow.mapSize.set(1024, 1024);
 const sc = sun.shadow.camera;
 sc.left = sc.bottom = -20; sc.right = sc.top = 20; sc.near = 1; sc.far = 120;
-sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
+sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.035;
 scene.add(sun, sun.target);
+// Subtle cool back-rim light for crisp cartoon figure separation
+const rim = new THREE.DirectionalLight('#c4e0ff', 0.65);
+rim.position.set(18, 22, -24);
+scene.add(rim);
 const SUN_DIR = new THREE.Vector3(-0.45, 1, 0.55).normalize();
 
 const comp = document.createElement('canvas');
@@ -112,8 +116,9 @@ function frame(t) {
 
   scene.background.copy(SKY).lerp(SKY_WARM, warm);
   scene.fog.color.copy(scene.background);
-  sun.color.set('#fff3dc').lerp(new THREE.Color('#ffc58f'), warm);
-  hemi.color.set('#fff6e0').lerp(new THREE.Color('#ffd9c0'), warm);
+  if (episodeMod?.skyDome) episodeMod.skyDome.setWarm(warm);
+  sun.color.set('#fff2d6').lerp(new THREE.Color('#ffc58f'), warm);
+  hemi.color.set('#f2f8ff').lerp(new THREE.Color('#ffd9c0'), warm);
 
   sun.target.position.copy(ctx.camTarget);
   sun.position.copy(ctx.camTarget).addScaledVector(SUN_DIR, 50);
