@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="icon" href="data:," />
+<title>Rope Bridge — 3D Short</title>
+<style>
+  @font-face { font-family: 'PoppinsB'; src: url('/web/fonts/Poppins-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'PoppinsB'; src: url('/web/fonts/Poppins-ExtraBold.ttf'); font-weight: 800; }
+  html, body { margin: 0; background: #111; }
+  body > canvas:first-of-type { display: block; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<script>window.RENDER_SCALE = Number(new URLSearchParams(location.search).get('scale') || 1);</script>
+<script type="module" src="/web/main.js"></script>
+</body>
+</html>

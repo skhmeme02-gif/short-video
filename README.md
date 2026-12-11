@@ -1,0 +1,132 @@
+# Short-Video 3D Kit (`short-video`)
+
+A **100%-code 3D vertical explainer generator & video reverse-engineering toolkit** built with **Three.js + `edge-tts` + procedural NumPy audio + headless Chrome + FFmpeg**.
+
+Zero Blender files. Zero external `.glb`/`.fbx` assets. Zero static AI image slideshows. Everything — terrain, canyon river, cel-shaded outlined forest, parametric physics props, articulated character, kinetic captions, engineering diagrams, neural voiceover, ducked marimba underscore, and Foley SFX — is generated deterministically from clean code.
+
+Designed from the ground up to be **model-agnostic** — including compact local models like **Gemma** — via strict JSON schemas (`schemas/script.schema.json`), a short deterministic agent playbook (`AGENTS.md`), a portable `SKILL.md`, and a single-command validator (`npm run check`).
+
+---
+
+## Included Demo Episode: *Why Every Rope Bridge Sags in the Middle*
+
+A complete 19-scene (`116.8s`, `1080×1920 @ 24 fps`) cel-shaded 3D engineering breakdown explaining why every rope bridge curves down in the middle:
+- Single rope spin & off-center roll diagram
+- Four-rope suspension, plank deck, rope lashings & 3 ft side-gap safety net
+- Rock-edge rope fray (`ROCK` sandpaper inset card) & smooth edge log
+- Canyon funnel wind animation & V-shaped wind ropes
+- High tree tie lever torque vs. base tie + buried rock `anchor`
+- Over-tightened bridge crack, `STRAIGHT` vs `CURVED` tension gauges, hanging-car tension analogy, and `100 ft / 10 ft — the SAG` reveal
+
+---
+
+## Quickstart (3 Commands)
+
+**Prerequisites:** Node.js 18+, Python 3.10+, `ffmpeg`/`ffprobe`, and Google Chrome or Chromium.
+
+```bash
+# 1. Install dependencies & validate environment
+bash scripts/setup.sh
+
+# 2. Generate voiceover, music/SFX, and 20-frame visual smoke test
+npm run tts && npm run audio && npm run smoke
+
+# 3. Render full 1080x1920 MP4 + 540x960 preview + SRT captions
+npm run render
+```
+
+Outputs land in `out/`:
+- `out/rope_bridge_1080p.mp4` (`1080×1920`, `H.264 Main`, `yuv420p`, `24 fps`, `AAC 48 kHz` mastered to `-14 LUFS`)
+- `out/rope_bridge_preview.mp4` (`540×960` fast-loading preview)
+- `out/rope_bridge.srt` (word-synced subtitles)
+
+Preview in a browser with Range-seeking support (`HTTP 206`):
+```bash
+npm run preview
+```
+
+---
+
+## Reverse-Engineering Any Reference Video
+
+Install optional reverse-engineering tools (`yt-dlp`, `faster-whisper`) once:
+```bash
+bash scripts/setup.sh --with-reverse
+```
+
+Then run on any video URL (X, YouTube, etc.) or local MP4:
+```bash
+python3 src/reverse.py "https://x.com/..."
+```
+
+This creates:
+- `reference/frames/sheet.jpg` — 6×6 storyboard contact sheet
+- `reference/frames/f_*.jpg` — high-res keyframes
+- `reference/transcript.txt` & `reference/transcript.json` — word-timed transcript
+
+---
+
+## Using with Gemma or Any Other LLM
+
+This repo includes three small-model-friendly entrypoints so even local models (e.g., **Gemma 3 / Gemma 2**, Llama, Qwen) can operate the pipeline reliably without large context windows:
+
+1. **`AGENTS.md`** — Concise (<120 lines) deterministic playbook with exact commands, scene API template, overlay catalog, and gotchas.
+2. **`schemas/script.schema.json`** — Strict JSON Schema for structured output / JSON mode generation of `scripts/<slug>.json`.
+3. **`npm run check`** (`src/check.mjs`) — Fast deterministic checker that validates tools, Chrome path, fonts, JS/Python syntax, and episode JSON before rendering.
+4. **`SKILL.md`** — Drop-in Agent Skill file compatible with Antigravity, Claude Code, Cursor, and open skill runners.
+
+### Example Prompt for Gemma (or any coding agent)
+> Read `AGENTS.md` and `scripts/template_episode.json`. Create a new 6-scene 3D explainer in `scripts/my_topic.json` matching `schemas/script.schema.json`, add matching scene functions in `web/scenes.js`, run `npm run check`, `python3 src/tts.py scripts/my_topic.json`, `npm run audio`, `npm run smoke`, inspect `build/smoke/sheet.jpg`, then run `npm run render`.
+
+---
+
+## Project Layout
+
+```text
+.
+├── AGENTS.md                   # Short model-agnostic playbook (Gemma-ready)
+├── SKILL.md                    # Portable Agent Skill definition
+├── schemas/
+│   └── script.schema.json      # Strict JSON Schema for episode scripts
+├── scripts/
+│   ├── rope_bridge.json        # Full 19-scene rope bridge episode script
+│   ├── template_episode.json   # Minimal 3-scene starter template
+│   └── setup.sh                # One-command setup script
+├── src/
+│   ├── reverse.py              # Download/extract frames + Whisper word transcript
+│   ├── tts.py                  # edge-tts neural narration -> build/timeline.json + voice.wav
+│   ├── audio.py                # Procedural marimba BGM + Foley SFX -> build/mix.wav (-14 LUFS)
+│   ├── chrome.mjs              # Cross-platform Chrome/Chromium auto-discovery
+│   ├── smoke.mjs               # Fast per-scene visual smoke test + contact sheet
+│   ├── render.mjs              # Resumable chunked headless Chrome + FFmpeg renderer
+│   ├── check.mjs               # Deterministic environment, syntax & schema validator
+│   └── preview_server.py       # HTTP/1.1 206 Range-streaming preview server
+└── web/
+    ├── index.html              # WebGL + 2D HUD page shell
+    ├── main.js                 # Deterministic frame(t) driver & compositor
+    ├── world.js                # Cel-shaded 3D world, outlined forest, parametric bridge, hiker
+    ├── scenes.js               # Word-synced camera paths, acting & callouts per scene
+    ├── overlay.js              # Captions + 11 reusable 2D diagram/HUD widgets
+    └── fonts/                  # Poppins Bold / ExtraBold (SIL OFL)
+```
+
+---
+
+## Performance Tips (CPU / Software WebGL)
+
+Headless rendering uses Chrome's SwiftShader software WebGL with zero GPU required. On 2-core VMs, `src/render.mjs` supports resumable chunk rendering so long videos never time out:
+
+```bash
+node src/render.mjs --chunks 4 --run 0,1
+node src/render.mjs --chunks 4 --run 2
+node src/render.mjs --chunks 4 --run 3 --mux
+```
+
+Override resolution scaling via environment variables if desired:
+```bash
+WEBGL_SCALE=1.0 COMP_SCALE=1.0 npm run render   # native full-res WebGL + 2D HUD
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE). Bundled Poppins fonts are licensed under the SIL Open Font License (OFL).

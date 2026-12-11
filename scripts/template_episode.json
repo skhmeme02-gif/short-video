@@ -1,0 +1,27 @@
+{
+  "title": "Starter 3D Explainer Template",
+  "slug": "starter_demo",
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "voice": { "name": "en-US-AndrewNeural", "rate": "+12%", "pitch": "+0Hz" },
+  "scenes": [
+    {
+      "id": "one_rope",
+      "pad_after": 0.25,
+      "sfx": "whoosh",
+      "narration": "Start with a clear visual hook that sets up the engineering problem in one sentence."
+    },
+    {
+      "id": "physics",
+      "pad_after": 0.25,
+      "sfx": "pop",
+      "narration": "Compare the wrong design against the right design with a simple side-by-side diagram."
+    },
+    {
+      "id": "sag",
+      "pad_after": 0.4,
+      "sfx": "chime",
+      "narration": "Reveal the finished engineering geometry with crisp dimensions and a punchy takeaway."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ShortVideoEpisodeScript",
+  "description": "Strict schema for a 100%-code 3D vertical explainer episode. Compatible with LLM structured output / JSON mode (including Gemma).",
+  "type": "object",
+  "required": ["title", "slug", "fps", "resolution", "voice", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "fps": { "type": "integer", "minimum": 12, "maximum": 60, "default": 24 },
+    "resolution": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 240 },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [1080, 1920]
+    },
+    "voice": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "default": "en-US-AndrewNeural" },
+        "rate": { "type": "string", "default": "+12%" },
+        "pitch": { "type": "string", "default": "+0Hz" }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "narration"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "narration": { "type": "string", "minLength": 1 },
+          "pad_after": { "type": "number", "minimum": 0, "maximum": 5, "default": 0.25 },
+          "sfx": {
+            "type": "string",
+            "enum": ["whoosh", "pop", "alert", "wood", "creak", "crack", "wind", "chime"]
+          }
+        }
+      }
+    }
+  }
+}

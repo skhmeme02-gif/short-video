@@ -1,0 +1,20 @@
+{
+  "name": "short-video-3d-kit",
+  "version": "1.0.0",
+  "description": "100%-code 3D cel-shaded vertical short-video generator & reverse-engineering kit (Three.js + edge-tts + NumPy audio + headless Chrome + FFmpeg), designed so any LLM (including small local models like Gemma) can clone or build vertical explainers.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "node src/check.mjs",
+    "tts": "python3 src/tts.py",
+    "audio": "python3 src/audio.py",
+    "smoke": "node src/smoke.mjs",
+    "render": "node src/render.mjs --all",
+    "build": "npm run tts && npm run audio && npm run smoke && npm run render",
+    "preview": "python3 src/preview_server.py 8765"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.11.1",
+    "three": "^0.170.0"
+  }
+}
