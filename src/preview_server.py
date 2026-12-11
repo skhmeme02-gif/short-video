@@ -39,10 +39,14 @@ class RangeHandler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_HEAD(self):
-        self._serve(head_only=True)
+        self._dispatch(head_only=True)
 
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
+        self._dispatch(head_only=False)
+
+    def _dispatch(self, head_only=False):
+        clean_path = self.path.split("?", 1)[0]
+        if clean_path in ("/", "/index.html"):
             eps = _list_episodes()
             eps_json = json.dumps(eps)
             html = f"""<!doctype html><html><head><meta charset="utf-8"><title>3D Engineering Shorts Gallery</title>
@@ -62,7 +66,7 @@ a:hover,button.btn:hover{{background:#343a52}}
 <div class="side"><h2>3D Shorts Gallery ({len(eps)} Videos)</h2><div id="list"></div></div>
 <div class="main">
   <h2 id="title" style="margin:0;text-align:center"></h2>
-  <video id="v" controls playsinline></video>
+  <video id="v" controls playsinline preload="metadata"></video>
   <div class="bar">
     <button class="btn" onclick="setQ('preview')">Fast Preview (540p)</button>
     <button class="btn" onclick="setQ('1080p')">Full HD (1080×1920)</button>
@@ -97,9 +101,10 @@ if(cur) load(cur, false);
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(html)))
             self.end_headers()
-            self.wfile.write(html)
+            if not head_only:
+                self.wfile.write(html)
             return
-        self._serve(head_only=False)
+        self._serve(head_only=head_only)
 
     def _serve(self, head_only=False):
         path = self.translate_path(self.path)
