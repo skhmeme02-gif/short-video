@@ -1,0 +1,147 @@
+{
+  "title": "The First Date Test \u2014 PS2 Sunset Rooftop Bistro",
+  "slug": "v07_first_date_test",
+  "episode": "v07_first_date_test",
+  "engine": "babylon",
+  "fps": 24,
+  "resolution": [
+    1080,
+    1080
+  ],
+  "subtitleStyle": "ps2",
+  "bgm": "lofi_synth",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+5%",
+    "pitch": "-2Hz"
+  },
+  "voices": {
+    "hero": {
+      "name": "en-US-AndrewMultilingualNeural",
+      "rate": "+5%",
+      "pitch": "-2Hz"
+    },
+    "friend1": {
+      "name": "en-US-AvaMultilingualNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz"
+    },
+    "friend2": {
+      "name": "en-US-AriaNeural",
+      "rate": "+8%",
+      "pitch": "+5Hz"
+    },
+    "tester": {
+      "name": "en-US-BrianMultilingualNeural",
+      "rate": "+3%",
+      "pitch": "-6Hz"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "I'm not hungry at all! Just water for me!",
+      "subtitle": "I'm not hungry at all! Just water for me!"
+    },
+    {
+      "id": "s02_deadpan",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Famous last words. I'll order extra fries.",
+      "subtitle": "Famous last words. I'll order extra fries."
+    },
+    {
+      "id": "s03_question",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Wait\u2014before we eat, nobody touch the plates!",
+      "subtitle": "Wait\u2014before we eat, nobody touch the plates!"
+    },
+    {
+      "id": "s04_comeback",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "You've been taking food photos for ten minutes!",
+      "subtitle": "Ten minutes of food photos! It's getting cold!",
+      "sfx": "pop"
+    },
+    {
+      "id": "s05_tester_warn",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Dating coach here. Running the First Date test.",
+      "subtitle": "Dating coach here. First Date test."
+    },
+    {
+      "id": "s06_q1",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "She says 'I'll just take one fry.' How many vanish?",
+      "subtitle": "She says 'just one fry.' How many vanish?"
+    },
+    {
+      "id": "s07_a1",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Seventy-five percent. Plus my favorite crispy ones.",
+      "subtitle": "75%. Plus every single crispy one.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s08_shock1",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Not the crispy ones!",
+      "subtitle": "Not the crispy ones!!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s09_q2",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "What's the very first question she asks before your job?",
+      "subtitle": "First question she asks before your job?"
+    },
+    {
+      "id": "s10_a2",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "What time were you born? Need your rising sign.",
+      "subtitle": "'What time were you born? Need your rising sign.'",
+      "sfx": "pop"
+    },
+    {
+      "id": "s11_group",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Okay, classic first date! Still looks romantic though.",
+      "subtitle": "Classic first date! Still super cute though.",
+      "sfx": "chime"
+    },
+    {
+      "id": "s12_warm",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Honestly, I'm having the best night with you.",
+      "subtitle": "Honestly, I'm having the best night with you."
+    },
+    {
+      "id": "s13_twist",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Me too! Waiter, bring two tiramisus and a steak to go!",
+      "subtitle": "Me too! Waiter, two tiramisus and a steak to go!",
+      "sfx": "chime"
+    },
+    {
+      "id": "s14_outro",
+      "speaker": "tester",
+      "pad_after": 0.55,
+      "narration": "Thought she wasn't hungry. Good luck, bro.",
+      "subtitle": "'Not hungry.' Good luck with that bill, bro.",
+      "sfx": "pop"
+    }
+  ]
+}

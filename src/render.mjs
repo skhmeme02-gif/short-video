@@ -31,6 +31,7 @@ const COMP_SCALE = Number(process.env.COMP_SCALE || 0.6667);
 const MIME = {
   '.html': 'text/html', '.js': 'application/javascript', '.mjs': 'application/javascript',
   '.json': 'application/json', '.ttf': 'font/ttf', '.css': 'text/css', '.png': 'image/png',
+  '.stl': 'model/stl', '.wasm': 'application/wasm', '.env': 'application/octet-stream',
 };
 
 function startServer() {
@@ -77,7 +78,7 @@ function writeSrt(tl, outPath) {
   fs.writeFileSync(outPath, srt);
 }
 
-async function renderSegment(chunkId, port, fps, resW, resH, startFrame, endFrame, segPath) {
+async function renderSegment(chunkId, port, pageHtml, fps, resW, resH, startFrame, endFrame, segPath) {
   const browser = await puppeteer.launch({
     executablePath: findChrome(),
     headless: 'new',
@@ -88,8 +89,8 @@ async function renderSegment(chunkId, port, fps, resW, resH, startFrame, endFram
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
 
-  await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${WEBGL_SCALE}&compScale=${COMP_SCALE}&timeline=${encodeURIComponent(relTimeline)}`, { waitUntil: 'networkidle0' });
-  await page.waitForFunction(() => window.READY === true, { timeout: 45000 });
+  await page.goto(`http://127.0.0.1:${port}${pageHtml}?scale=${WEBGL_SCALE}&compScale=${COMP_SCALE}&timeline=${encodeURIComponent(relTimeline)}`, { waitUntil: 'networkidle0' });
+  await page.waitForFunction(() => window.READY === true, { timeout: 60000 });
 
   const tmpPath = segPath + '.tmp.mp4';
   const ff = spawn('ffmpeg', [
@@ -132,6 +133,7 @@ async function renderSegment(chunkId, port, fps, resW, resH, startFrame, endFram
 
 const tl = JSON.parse(fs.readFileSync(path.join(BUILD, 'timeline.json'), 'utf8'));
 const slug = tl.slug || 'rope_bridge';
+const pageHtml = tl.engine === 'babylon' ? '/web/babylon.html' : '/web/index.html';
 const fps = tl.fps || 24;
 const [resW, resH] = tl.resolution || [1080, 1920];
 const totalFrames = Math.ceil(tl.total * fps);
@@ -148,18 +150,18 @@ if (RUN_ALL) {
       console.log(`[C${id}] reusing existing ${segPath} (pass --force to re-render)`);
       continue;
     }
-    await renderSegment(id, port, fps, resW, resH, s, e, segPath);
+    await renderSegment(id, port, pageHtml, fps, resW, resH, s, e, segPath);
   }
   srv.close();
 } else if (RUN_LIST) {
   const ids = RUN_LIST.split(',').map(Number);
-  console.log(`Rendering chunks [${ids.join(',')}] of ${TOTAL_CHUNKS} (${totalFrames} total frames @ ${fps}fps, webgl=${WEBGL_SCALE}, comp=${COMP_SCALE})`);
+  console.log(`Rendering chunks [${ids.join(',')}] of ${TOTAL_CHUNKS} (${totalFrames} total frames @ ${fps}fps, engine=${tl.engine || 'three'}, webgl=${WEBGL_SCALE}, comp=${COMP_SCALE})`);
   const { srv, port } = await startServer();
   const t0 = Date.now();
   await Promise.all(ids.map((id) => {
     const s = id * per;
     const e = Math.min(totalFrames, (id + 1) * per);
-    return renderSegment(id, port, fps, resW, resH, s, e, path.join(SEG_DIR, `chunk_${id}.mp4`));
+    return renderSegment(id, port, pageHtml, fps, resW, resH, s, e, path.join(SEG_DIR, `chunk_${id}.mp4`));
   }));
   srv.close();
   console.log(`Wave [${ids.join(',')}] finished in ${((Date.now() - t0) / 1000).toFixed(1)}s`);

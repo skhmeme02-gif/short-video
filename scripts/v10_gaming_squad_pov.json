@@ -1,0 +1,147 @@
+{
+  "title": "POV: 'Just One More Game' \u2014 PS2 Neon Arcade Bar",
+  "slug": "v10_gaming_squad_pov",
+  "episode": "v10_gaming_squad_pov",
+  "engine": "babylon",
+  "fps": 24,
+  "resolution": [
+    1080,
+    1080
+  ],
+  "subtitleStyle": "ps2",
+  "bgm": "lofi_synth",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+5%",
+    "pitch": "-2Hz"
+  },
+  "voices": {
+    "hero": {
+      "name": "en-US-AndrewMultilingualNeural",
+      "rate": "+5%",
+      "pitch": "-2Hz"
+    },
+    "friend1": {
+      "name": "en-US-AvaMultilingualNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz"
+    },
+    "friend2": {
+      "name": "en-US-AriaNeural",
+      "rate": "+8%",
+      "pitch": "+5Hz"
+    },
+    "tester": {
+      "name": "en-US-BrianMultilingualNeural",
+      "rate": "+3%",
+      "pitch": "-6Hz"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "It's midnight! Strictly ONE last game, then sleep!",
+      "subtitle": "It's midnight! Strictly ONE last game, then sleep!"
+    },
+    {
+      "id": "s02_deadpan",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "You know we've never stopped after one game.",
+      "subtitle": "We have NEVER stopped after one game."
+    },
+    {
+      "id": "s03_question",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "No seriously! I have work at eight AM!",
+      "subtitle": "Seriously! I have work at 8 AM!"
+    },
+    {
+      "id": "s04_comeback",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "We just lost! You CANNOT end on a loss!",
+      "subtitle": "We just lost! You CANNOT end on a loss!",
+      "sfx": "pop"
+    },
+    {
+      "id": "s05_tester_warn",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Ranked veteran here. Let's run the Gaming Squad test.",
+      "subtitle": "Ranked veteran here. Gaming Squad test."
+    },
+    {
+      "id": "s06_q1",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "You win the next match. Do you finally log off?",
+      "subtitle": "You win the next match. Do you finally log off?"
+    },
+    {
+      "id": "s07_a1",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Are you crazy?! You can't end on a win streak!",
+      "subtitle": "Are you crazy?! Can't end on a win streak!",
+      "sfx": "pop"
+    },
+    {
+      "id": "s08_shock1",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "So you literally can NEVER stop?!",
+      "subtitle": "So you literally can NEVER stop?!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s09_q2",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Your teammate yells 'he's one-shot!' Actual enemy HP?",
+      "subtitle": "Teammate yells 'HE'S ONE-SHOT!' Actual enemy HP?"
+    },
+    {
+      "id": "s10_a2",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Full health. Full shield. Reloading a rocket launcher.",
+      "subtitle": "Full health. Full shield. Full armor.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s11_group",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Okay, real gaming squad! Just one quick rematch.",
+      "subtitle": "Real gaming squad! One quick rematch.",
+      "sfx": "chime"
+    },
+    {
+      "id": "s12_warm",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Let's go! Still plenty of time to get six hours of sleep.",
+      "subtitle": "Let's go! Plenty of time for 6 hours of sleep."
+    },
+    {
+      "id": "s13_twist",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Guys... why are the birds chirping outside?!",
+      "subtitle": "Guys... why are the BIRDS chirping outside?!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s14_outro",
+      "speaker": "tester",
+      "pad_after": 0.55,
+      "narration": "It's six thirty AM. Queue one more.",
+      "subtitle": "It's 6:30 AM. Queue one more.",
+      "sfx": "pop"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="icon" href="data:," />
+<title>3D Short — Babylon.js Engine</title>
+<style>
+  @font-face { font-family: 'PoppinsB'; src: url('/web/fonts/Poppins-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'PoppinsB'; src: url('/web/fonts/Poppins-ExtraBold.ttf'); font-weight: 800; }
+  html, body { margin: 0; background: #111; }
+  body > canvas:first-of-type { display: block; }
+</style>
+<script src="/node_modules/babylonjs/babylon.js"></script>
+<script src="/node_modules/babylonjs-loaders/babylonjs.loaders.min.js"></script>
+</head>
+<body>
+<script>window.RENDER_SCALE = Number(new URLSearchParams(location.search).get('scale') || 1);</script>
+<script type="module" src="/web/babylon_main.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+{
+  "title": "The French Test \u2014 PS2 Paris Seine Sidewalk Cafe",
+  "slug": "v09_french_test",
+  "episode": "v09_french_test",
+  "engine": "babylon",
+  "fps": 24,
+  "resolution": [
+    1080,
+    1080
+  ],
+  "subtitleStyle": "ps2",
+  "bgm": "italian_cafe",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+5%",
+    "pitch": "-2Hz"
+  },
+  "voices": {
+    "hero": {
+      "name": "en-US-AndrewMultilingualNeural",
+      "rate": "+5%",
+      "pitch": "-2Hz"
+    },
+    "friend1": {
+      "name": "en-US-AvaMultilingualNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz"
+    },
+    "friend2": {
+      "name": "en-US-AriaNeural",
+      "rate": "+8%",
+      "pitch": "+5Hz"
+    },
+    "tester": {
+      "name": "en-US-BrianMultilingualNeural",
+      "rate": "+3%",
+      "pitch": "-6Hz"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "I love Paris! Can you toast my croissant with ketchup?",
+      "subtitle": "Love Paris! Can you toast my croissant with ketchup?"
+    },
+    {
+      "id": "s02_deadpan",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Toast a croissant. With ketchup.",
+      "subtitle": "...Toast a croissant. With ketchup."
+    },
+    {
+      "id": "s03_question",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "And why isn't the waiter smiling at me?!",
+      "subtitle": "And why isn't the waiter smiling at me?!"
+    },
+    {
+      "id": "s04_comeback",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Smiling at strangers is suspicious! Be normal!",
+      "subtitle": "Smiling at strangers is suspicious! Be normal!",
+      "sfx": "pop"
+    },
+    {
+      "id": "s05_tester_warn",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Hold on. Five years in Montmartre. Run the French test.",
+      "subtitle": "Five years in Paris. Run the French test."
+    },
+    {
+      "id": "s06_q1",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "It's twelve thirty PM. How long is your lunch break?",
+      "subtitle": "It's 12:30 PM. How long is your lunch break?"
+    },
+    {
+      "id": "s07_a1",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Two hours. Three courses. Zero emails answered.",
+      "subtitle": "Two hours. Three courses. Zero emails.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s08_shock1",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Every single workday?!",
+      "subtitle": "Every single workday?!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s09_q2",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "The train is delayed five minutes. Your weekend plan?",
+      "subtitle": "Train's delayed 5 minutes. Your weekend plan?"
+    },
+    {
+      "id": "s10_a2",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Organize a strike. Bring baguettes and a megaphone.",
+      "subtitle": "Organize a strike. Bring baguettes.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s11_group",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Okay, he's really French! Say something sweet!",
+      "subtitle": "Okay, he's really French! Say something sweet!",
+      "sfx": "chime"
+    },
+    {
+      "id": "s12_warm",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Tu es magnifique.",
+      "subtitle": "Tu es magnifique.",
+      "tts_text": "Too eh mahg-nee-feek."
+    },
+    {
+      "id": "s13_twist",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Ooh! Danke sch\u00f6n!",
+      "subtitle": "Ooh! Danke sch\u00f6n!",
+      "sfx": "chime",
+      "tts_text": "Ooh! Dahn-keh shern!"
+    },
+    {
+      "id": "s14_outro",
+      "speaker": "tester",
+      "pad_after": 0.55,
+      "narration": "Merci, please. Just say merci.",
+      "subtitle": "Merci. One word. Just say merci.",
+      "sfx": "pop"
+    }
+  ]
+}

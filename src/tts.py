@@ -64,27 +64,37 @@ async def main(script_path, build_dir=None):
     t = 0.35  # small lead-in
     track = [np.zeros(int(t * SR), np.float32)]
     scenes = []
+    voices_map = cfg.get("voices", {})
     for sc in cfg["scenes"]:
         mp3 = os.path.join(bdir, "tts", sc["id"] + ".mp3")
-        words = await tts_scene(sc["narration"], cfg["voice"], mp3)
+        speaker = sc.get("speaker")
+        voice_cfg = voices_map.get(speaker, cfg["voice"]) if speaker else cfg["voice"]
+        spoken = sc.get("tts_text", sc["narration"])
+        words = await tts_scene(spoken, voice_cfg, mp3)
         a, off = trim(decode(mp3))
         dur = len(a) / SR + sc.get("pad_after", 0.25)
         ws = [
             {"text": w["text"], "start": round(t + w["start"] - off, 3), "end": round(t + w["end"] - off, 3)}
             for w in words
         ]
-        scenes.append({
+        sc_out = {
             "id": sc["id"],
             "start": round(t, 3),
             "dur": round(dur, 3),
             "sfx": sc.get("sfx"),
             "words": ws,
             "narration": sc["narration"],
-        })
+        }
+        if speaker:
+            sc_out["speaker"] = speaker
+        if sc.get("subtitle"):
+            sc_out["subtitle"] = sc["subtitle"]
+        scenes.append(sc_out)
         track.append(a)
         track.append(np.zeros(max(0, int(round(dur * SR)) - len(a)), np.float32))
         t += dur
-        print(f"{sc['id']:14s} start={scenes[-1]['start']:7.2f} dur={dur:5.2f} words={len(ws)}", flush=True)
+        tag = f"[{speaker}]" if speaker else ""
+        print(f"{sc['id']:16s} {tag:9s} start={scenes[-1]['start']:7.2f} dur={dur:5.2f} words={len(ws)}", flush=True)
 
     voice = np.concatenate(track)
     total = len(voice) / SR
@@ -98,8 +108,11 @@ async def main(script_path, build_dir=None):
         "title": cfg.get("title", "3D Short"),
         "slug": cfg.get("slug", "short_video"),
         "episode": cfg.get("episode", "rope_bridge"),
+        "engine": cfg.get("engine", "three"),
         "fps": cfg.get("fps", 24),
         "resolution": cfg.get("resolution", [1080, 1920]),
+        "subtitleStyle": cfg.get("subtitleStyle", "kinetic"),
+        "bgm": cfg.get("bgm", "marimba"),
         "total": round(total, 3),
         "scenes": scenes,
     }

@@ -1,0 +1,147 @@
+{
+  "title": "POV: Work From Home \u2014 PS2 Rooftop Coffee Bar",
+  "slug": "v04_remote_work_pov",
+  "episode": "v04_remote_work_pov",
+  "engine": "babylon",
+  "fps": 24,
+  "resolution": [
+    1080,
+    1080
+  ],
+  "subtitleStyle": "ps2",
+  "bgm": "lofi_synth",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+5%",
+    "pitch": "-2Hz"
+  },
+  "voices": {
+    "hero": {
+      "name": "en-US-AndrewMultilingualNeural",
+      "rate": "+5%",
+      "pitch": "-2Hz"
+    },
+    "friend1": {
+      "name": "en-US-AvaMultilingualNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz"
+    },
+    "friend2": {
+      "name": "en-US-AriaNeural",
+      "rate": "+8%",
+      "pitch": "+5Hz"
+    },
+    "tester": {
+      "name": "en-US-BrianMultilingualNeural",
+      "rate": "+3%",
+      "pitch": "-6Hz"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "How are you at a cafe at eleven AM on a Tuesday?",
+      "subtitle": "How are you at a cafe at 11 AM on a Tuesday?"
+    },
+    {
+      "id": "s02_deadpan",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "My Slack dot is green. That means I'm working.",
+      "subtitle": "My Slack dot is green. That means I'm working."
+    },
+    {
+      "id": "s03_question",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "What if your boss messages you right now?",
+      "subtitle": "What if your boss messages you right now?"
+    },
+    {
+      "id": "s04_comeback",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "I reply 'On it!' and take another sip of iced coffee.",
+      "subtitle": "I reply 'On it!' and sip my iced coffee.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s05_tester_warn",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "HR veteran here. Let's run the Remote Worker test.",
+      "subtitle": "HR veteran here. Run the Remote Worker test."
+    },
+    {
+      "id": "s06_q1",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Someone asks for a 'quick five-minute sync.' Actual length?",
+      "subtitle": "A 'quick 5-minute sync.' Actual duration?"
+    },
+    {
+      "id": "s07_a1",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Fifty-eight minutes. Could have been a two-line email.",
+      "subtitle": "58 minutes. Could've been a two-line email.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s08_shock1",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Every single time?!",
+      "subtitle": "Every single time?!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s09_q2",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "What are you wearing below the Zoom camera frame?",
+      "subtitle": "What are you wearing below the Zoom frame?"
+    },
+    {
+      "id": "s10_a2",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Crisp blazer up top. Gym shorts and slippers below.",
+      "subtitle": "Blazer up top. Gym shorts and slippers below.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s11_group",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Okay, elite remote worker! Wait\u2014what's that sound?",
+      "subtitle": "Elite remote worker! Wait\u2014what's that sound?",
+      "sfx": "chime"
+    },
+    {
+      "id": "s12_warm",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Oh, that's just my weekly all-hands meeting.",
+      "subtitle": "Oh, that's just my weekly all-hands meeting."
+    },
+    {
+      "id": "s13_twist",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Bro, your microphone icon is NOT muted!",
+      "subtitle": "Bro, your microphone icon is NOT muted!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s14_outro",
+      "speaker": "tester",
+      "pad_after": 0.55,
+      "narration": "Update your resume. Start right now.",
+      "subtitle": "Update your resume. Start right now.",
+      "sfx": "pop"
+    }
+  ]
+}

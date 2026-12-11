@@ -1,0 +1,147 @@
+{
+  "title": "POV: Trying To Save Money \u2014 PS2 Matcha Cafe",
+  "slug": "v06_broke_finance_pov",
+  "episode": "v06_broke_finance_pov",
+  "engine": "babylon",
+  "fps": 24,
+  "resolution": [
+    1080,
+    1080
+  ],
+  "subtitleStyle": "ps2",
+  "bgm": "lofi_synth",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+5%",
+    "pitch": "-2Hz"
+  },
+  "voices": {
+    "hero": {
+      "name": "en-US-AndrewMultilingualNeural",
+      "rate": "+5%",
+      "pitch": "-2Hz"
+    },
+    "friend1": {
+      "name": "en-US-AvaMultilingualNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz"
+    },
+    "friend2": {
+      "name": "en-US-AriaNeural",
+      "rate": "+8%",
+      "pitch": "+5Hz"
+    },
+    "tester": {
+      "name": "en-US-BrianMultilingualNeural",
+      "rate": "+3%",
+      "pitch": "-6Hz"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "New month, new me! I am strictly saving money!",
+      "subtitle": "New month, new me! Strictly saving money!"
+    },
+    {
+      "id": "s02_deadpan",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "While holding a nine-dollar iced oat matcha.",
+      "subtitle": "...Holding a $9 iced oat matcha."
+    },
+    {
+      "id": "s03_question",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "That doesn't count! I paid with Apple Pay so it's free!",
+      "subtitle": "Doesn't count! Apple Pay makes it basically free!"
+    },
+    {
+      "id": "s04_comeback",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Apple Pay STILL comes out of your bank account!",
+      "subtitle": "Apple Pay STILL comes out of your bank account!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s05_tester_warn",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Accountant here. Let's run the Broke Budgeting test.",
+      "subtitle": "Accountant here. Broke Budgeting test."
+    },
+    {
+      "id": "s06_q1",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Shipping is five dollars, or free if you spend fifty. Move?",
+      "subtitle": "Shipping is $5, or free if you spend $50. Move?"
+    },
+    {
+      "id": "s07_a1",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Spend fifty. I refuse to pay five dollars for shipping!",
+      "subtitle": "Spend $50! I refuse to pay $5 for shipping!",
+      "sfx": "pop"
+    },
+    {
+      "id": "s08_shock1",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "You spent forty-five extra to save five?!",
+      "subtitle": "Spent $45 extra to save $5?!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s09_q2",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Do you have groceries waiting at home right now?",
+      "subtitle": "Do you have groceries waiting at home?"
+    },
+    {
+      "id": "s10_a2",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Yes, just ingredients. No actual food. Pass the pastry.",
+      "subtitle": "Just ingredients, no food! Pass the pastry.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s11_group",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Okay, financial chaos certified. Let's check out.",
+      "subtitle": "Financial chaos certified. Let's pay.",
+      "sfx": "chime"
+    },
+    {
+      "id": "s12_warm",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Don't worry, drinks are on me today!",
+      "subtitle": "Don't worry, drinks are on me today!"
+    },
+    {
+      "id": "s13_twist",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Uh... the card machine just beeped DECLINED.",
+      "subtitle": "Uh... the card machine just beeped DECLINED.",
+      "sfx": "alert"
+    },
+    {
+      "id": "s14_outro",
+      "speaker": "tester",
+      "pad_after": 0.55,
+      "narration": "Time to check the savings account. Oh wait.",
+      "subtitle": "Check your savings account. Oh wait.",
+      "sfx": "pop"
+    }
+  ]
+}

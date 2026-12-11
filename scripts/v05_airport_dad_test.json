@@ -1,0 +1,147 @@
+{
+  "title": "The Airport Dad Test \u2014 PS2 Departure Gate",
+  "slug": "v05_airport_dad_test",
+  "episode": "v05_airport_dad_test",
+  "engine": "babylon",
+  "fps": 24,
+  "resolution": [
+    1080,
+    1080
+  ],
+  "subtitleStyle": "ps2",
+  "bgm": "upbeat_funk",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+5%",
+    "pitch": "-2Hz"
+  },
+  "voices": {
+    "hero": {
+      "name": "en-US-AndrewMultilingualNeural",
+      "rate": "+5%",
+      "pitch": "-2Hz"
+    },
+    "friend1": {
+      "name": "en-US-AvaMultilingualNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz"
+    },
+    "friend2": {
+      "name": "en-US-AriaNeural",
+      "rate": "+8%",
+      "pitch": "+5Hz"
+    },
+    "tester": {
+      "name": "en-US-BrianMultilingualNeural",
+      "rate": "+3%",
+      "pitch": "-6Hz"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Relax! Our flight doesn't even board for two hours!",
+      "subtitle": "Relax! Our flight doesn't board for two hours!"
+    },
+    {
+      "id": "s02_deadpan",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Two hours? We are basically already late.",
+      "subtitle": "Two hours? We are basically ALREADY late."
+    },
+    {
+      "id": "s03_question",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Why did you print paper boarding passes in 2026?",
+      "subtitle": "Why did you print paper boarding passes in 2026?"
+    },
+    {
+      "id": "s04_comeback",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "What if the phone battery dies?! Paper never dies!",
+      "subtitle": "What if the battery dies?! Paper never dies!",
+      "sfx": "pop"
+    },
+    {
+      "id": "s05_tester_warn",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Stand back. Five million miles flown. Airport Dad test.",
+      "subtitle": "Stand back. Airport Dad certification test."
+    },
+    {
+      "id": "s06_q1",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Flight leaves at ten AM. When do we leave the house?",
+      "subtitle": "Flight leaves at 10 AM. When do we leave home?"
+    },
+    {
+      "id": "s07_a1",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Four fifteen AM. Might be traffic on a Sunday.",
+      "subtitle": "4:15 AM. Might be traffic on a Sunday.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s08_shock1",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Nearly SIX hours early?!",
+      "subtitle": "Nearly SIX hours early?!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s09_q2",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "How often do you pat your pocket for your passport?",
+      "subtitle": "How often do you pat your pocket for your passport?"
+    },
+    {
+      "id": "s10_a2",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Every twelve seconds. Including while holding it.",
+      "subtitle": "Every 12 seconds. Even while holding it.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s11_group",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Okay, legendary Airport Dad! At least we beat the line.",
+      "subtitle": "Legendary Airport Dad! We beat the line!",
+      "sfx": "chime"
+    },
+    {
+      "id": "s12_warm",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "See? Gate B twelve, zero stress, smooth sailing.",
+      "subtitle": "See? Gate B-12, zero stress, smooth sailing."
+    },
+    {
+      "id": "s13_twist",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Dad... our boarding pass says Terminal C!",
+      "subtitle": "Wait... our boarding pass says TERMINAL C!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s14_outro",
+      "speaker": "tester",
+      "pad_after": 0.55,
+      "narration": "Grab the bags. Start sprinting.",
+      "subtitle": "Grab the bags. Start sprinting.",
+      "sfx": "pop"
+    }
+  ]
+}

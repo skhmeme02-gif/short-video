@@ -1,0 +1,279 @@
+{
+  "title": "The Italian Test — PS2 Rome Espresso Bar Skit",
+  "slug": "italian_test",
+  "episode": "italian_test",
+  "engine": "babylon",
+  "fps": 24,
+  "resolution": [1080, 1080],
+  "subtitleStyle": "ps2",
+  "bgm": "italian_cafe",
+  "voice": { "name": "en-US-AndrewMultilingualNeural", "rate": "+4%", "pitch": "-1Hz" },
+  "voices": {
+    "marco": { "name": "en-US-AndrewMultilingualNeural", "rate": "+3%", "pitch": "-2Hz" },
+    "chloe": { "name": "en-US-AvaMultilingualNeural",    "rate": "+6%", "pitch": "+4Hz" },
+    "sofia": { "name": "en-US-AriaNeural",               "rate": "+8%", "pitch": "+5Hz" },
+    "luca":  { "name": "en-US-BrianMultilingualNeural",  "rate": "+2%", "pitch": "-6Hz" }
+  },
+  "scenes": [
+    {
+      "id": "s01_cappuccino",
+      "speaker": "chloe",
+      "pad_after": 0.40,
+      "narration": "I ordered us cappuccinos! It's only four PM!",
+      "subtitle": "I ordered us cappuccinos! It's only 4 PM!"
+    },
+    {
+      "id": "s02_milk",
+      "speaker": "marco",
+      "pad_after": 0.35,
+      "narration": "Four PM. With milk.",
+      "subtitle": "...4 PM. With milk."
+    },
+    {
+      "id": "s03_just_coffee",
+      "speaker": "chloe",
+      "pad_after": 0.28,
+      "narration": "Yeah! Isn't coffee just coffee?",
+      "subtitle": "Yeah! Isn't coffee just coffee?"
+    },
+    {
+      "id": "s04_cereal",
+      "speaker": "marco",
+      "pad_after": 0.42,
+      "sfx": "pop",
+      "narration": "Is cereal the same as soup?!",
+      "subtitle": "Is cereal the same as soup?!"
+    },
+    {
+      "id": "s05_careful",
+      "speaker": "luca",
+      "pad_after": 0.28,
+      "narration": "Careful. Never order milk coffee after eleven in front of an Italian.",
+      "subtitle": "Careful. Never order a cappuccino after 11 in front of an Italian."
+    },
+    {
+      "id": "s06_how_know",
+      "speaker": "chloe",
+      "pad_after": 0.26,
+      "narration": "And how would you know?",
+      "subtitle": "And how would you know?"
+    },
+    {
+      "id": "s07_nonna",
+      "speaker": "luca",
+      "pad_after": 0.30,
+      "narration": "My Nonna is from Naples. I know the test.",
+      "subtitle": "My Nonna is from Naples. I know the test."
+    },
+    {
+      "id": "s08_go_ahead",
+      "speaker": "marco",
+      "pad_after": 0.26,
+      "narration": "A test? Go ahead.",
+      "subtitle": "A test? Go ahead."
+    },
+    {
+      "id": "s09_pasta_q",
+      "speaker": "luca",
+      "pad_after": 0.28,
+      "narration": "You're making spaghetti. The pot is small. What do you do?",
+      "subtitle": "Making spaghetti. Small pot. What do you do?"
+    },
+    {
+      "id": "s10_never_break",
+      "speaker": "marco",
+      "pad_after": 0.32,
+      "sfx": "pop",
+      "narration": "Get a bigger pot. You never break the pasta.",
+      "subtitle": "Get a bigger pot. You NEVER break the pasta."
+    },
+    {
+      "id": "s11_never",
+      "speaker": "sofia",
+      "pad_after": 0.26,
+      "sfx": "alert",
+      "narration": "Never?!",
+      "subtitle": "NEVER?!"
+    },
+    {
+      "id": "s12_softens",
+      "speaker": "marco",
+      "pad_after": 0.32,
+      "narration": "It softens in ten seconds! Have patience!",
+      "subtitle": "It softens in ten seconds! Have patience!"
+    },
+    {
+      "id": "s13_real_it",
+      "speaker": "luca",
+      "pad_after": 0.28,
+      "narration": "Real Italian. Next question.",
+      "subtitle": "Real Italian. Next question."
+    },
+    {
+      "id": "s14_espresso_q",
+      "speaker": "luca",
+      "pad_after": 0.28,
+      "narration": "How long does it take you to drink an espresso?",
+      "subtitle": "How long to drink an espresso?"
+    },
+    {
+      "id": "s15_thirty_sec",
+      "speaker": "marco",
+      "pad_after": 0.30,
+      "sfx": "wood",
+      "narration": "Thirty seconds. Standing at the bar.",
+      "subtitle": "Thirty seconds. Standing at the bar."
+    },
+    {
+      "id": "s16_standing",
+      "speaker": "chloe",
+      "pad_after": 0.26,
+      "sfx": "alert",
+      "narration": "Standing?!",
+      "subtitle": "STANDING?!"
+    },
+    {
+      "id": "s17_triple",
+      "speaker": "marco",
+      "pad_after": 0.36,
+      "sfx": "wood",
+      "narration": "If you sit down, they charge you triple. Stand and go.",
+      "subtitle": "Sit down and they charge triple. Stand and go."
+    },
+    {
+      "id": "s18_ketchup_q",
+      "speaker": "luca",
+      "pad_after": 0.28,
+      "narration": "Someone puts ketchup on pasta. Your reaction?",
+      "subtitle": "Someone puts ketchup on pasta. Your reaction?"
+    },
+    {
+      "id": "s19_jail",
+      "speaker": "marco",
+      "pad_after": 0.30,
+      "narration": "Call the police. Straight to jail.",
+      "subtitle": "Call the police. Straight to jail."
+    },
+    {
+      "id": "s20_over_ketchup",
+      "speaker": "sofia",
+      "pad_after": 0.26,
+      "sfx": "alert",
+      "narration": "Over ketchup?!",
+      "subtitle": "Over KETCHUP?!"
+    },
+    {
+      "id": "s21_crime",
+      "speaker": "marco",
+      "pad_after": 0.34,
+      "narration": "It's a crime against humanity. Ask my Nonna.",
+      "subtitle": "It's a crime against humanity. Ask my Nonna."
+    },
+    {
+      "id": "s22_really_it",
+      "speaker": "chloe",
+      "pad_after": 0.30,
+      "sfx": "chime",
+      "narration": "Okay, he's really Italian.",
+      "subtitle": "Okay, he's really Italian."
+    },
+    {
+      "id": "s23_goodbye_q",
+      "speaker": "luca",
+      "pad_after": 0.28,
+      "narration": "Not yet. How long does an Italian goodbye take?",
+      "subtitle": "Not yet. How long is an Italian goodbye?"
+    },
+    {
+      "id": "s24_forty_five",
+      "speaker": "marco",
+      "pad_after": 0.30,
+      "sfx": "pop",
+      "narration": "Forty-five minutes. Minimum.",
+      "subtitle": "Forty-five minutes. Minimum."
+    },
+    {
+      "id": "s25_say_bye",
+      "speaker": "sofia",
+      "pad_after": 0.28,
+      "narration": "Forty-five minutes just to say bye?!",
+      "subtitle": "45 minutes just to say BYE?!"
+    },
+    {
+      "id": "s26_breakdown",
+      "speaker": "marco",
+      "pad_after": 0.36,
+      "narration": "Ten at the table. Twenty at the door. Fifteen by the car.",
+      "subtitle": "10 at the table. 20 at the door. 15 by the car."
+    },
+    {
+      "id": "s27_cook_for_me",
+      "speaker": "chloe",
+      "pad_after": 0.28,
+      "narration": "Okay, Marco. Cook for me sometime!",
+      "subtitle": "Okay, Marco. Cook for me sometime!"
+    },
+    {
+      "id": "s28_three_plates",
+      "speaker": "marco",
+      "pad_after": 0.30,
+      "narration": "Only if you eat three plates. You look too skinny.",
+      "subtitle": "Only if you eat three plates. You look too skinny."
+    },
+    {
+      "id": "s29_full",
+      "speaker": "luca",
+      "pad_after": 0.28,
+      "narration": "Careful. Saying you're full does nothing.",
+      "subtitle": "Careful. Saying you're full does nothing."
+    },
+    {
+      "id": "s30_tiramisu",
+      "speaker": "marco",
+      "pad_after": 0.32,
+      "narration": "Nothing. You're still getting tiramisu.",
+      "subtitle": "Nothing. You're still getting tiramisu."
+    },
+    {
+      "id": "s31_passed",
+      "speaker": "sofia",
+      "pad_after": 0.30,
+      "sfx": "chime",
+      "narration": "Okay, you passed. Say something sweet to Chloe. In Italian.",
+      "subtitle": "Okay, you passed. Say something sweet to Chloe. In Italian."
+    },
+    {
+      "id": "s32_bellissima",
+      "speaker": "marco",
+      "pad_after": 0.42,
+      "narration": "Sei bellissima.",
+      "tts_text": "Say bell-ee-see-mah.",
+      "subtitle": "Sei bellissima."
+    },
+    {
+      "id": "s33_bon_appetit",
+      "speaker": "chloe",
+      "pad_after": 0.42,
+      "sfx": "chime",
+      "narration": "Ooh! Bon appétit!",
+      "tts_text": "Ooh! Bon appétit!",
+      "subtitle": "Ooh! Bon appétit!"
+    },
+    {
+      "id": "s34_french",
+      "speaker": "marco",
+      "pad_after": 0.40,
+      "sfx": "pop",
+      "narration": "That's French.",
+      "subtitle": "...That's French."
+    },
+    {
+      "id": "s35_grazie",
+      "speaker": "luca",
+      "pad_after": 0.70,
+      "narration": "Grazie, Chloe. It's grazie.",
+      "tts_text": "Graht-see-eh, Chloe. It's graht-see-eh.",
+      "subtitle": "Grazie, Chloe. It's grazie."
+    }
+  ]
+}

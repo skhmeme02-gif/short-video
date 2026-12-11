@@ -2,10 +2,12 @@ import * as THREE from 'three';
 import { Overlay, buildChunks, W as OW, H as OH } from './overlay.js';
 
 const params = new URLSearchParams(location.search);
-const RW = Math.round(540 * (Number(params.get('scale')) || 1));
-const RH = Math.round(960 * (Number(params.get('scale')) || 1));
+const WEBGL_SCALE = Number(params.get('scale')) || 1;
 const CS = Number(params.get('compScale')) || 1;
-const CW = Math.round(OW * CS), CH = Math.round(OH * CS);
+let CUR_W = OW, CUR_H = OH;
+let RW = Math.round(540 * WEBGL_SCALE);
+let RH = Math.round(960 * WEBGL_SCALE);
+let CW = Math.round(CUR_W * CS), CH = Math.round(CUR_H * CS);
 
 const AA = params.get('aa') !== '0';
 const SHADOW = params.get('shadow') !== '0';
@@ -22,7 +24,7 @@ document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 let SKY = new THREE.Color('#dfe5cc');
-const SKY_WARM = new THREE.Color('#f5c6a5');
+let SKY_WARM = new THREE.Color('#f5c6a5');
 scene.background = SKY.clone();
 scene.fog = new THREE.Fog(SKY.clone(), 46, 175);
 const camera = new THREE.PerspectiveCamera(50, 9 / 16, 0.05, 420);
@@ -45,7 +47,7 @@ const SUN_DIR = new THREE.Vector3(-0.45, 1, 0.55).normalize();
 const comp = document.createElement('canvas');
 comp.width = CW; comp.height = CH;
 const cctx = comp.getContext('2d');
-const overlay = new Overlay(cctx);
+const overlay = new Overlay(cctx, CUR_W, CUR_H);
 
 let TL = null, chunks = [], mode = 'rope_bridge';
 let ropeWorld = null, ropeScenes = null, ropeOrder = null, ropeDefaults = null;
@@ -53,7 +55,7 @@ let episodeMod = null;
 
 function project(v) {
   const p = v.clone().project(camera);
-  return { x: (p.x * 0.5 + 0.5) * OW, y: (-p.y * 0.5 + 0.5) * OH };
+  return { x: (p.x * 0.5 + 0.5) * CUR_W, y: (-p.y * 0.5 + 0.5) * CUR_H };
 }
 
 function frame(t) {
@@ -64,7 +66,8 @@ function frame(t) {
   let warm = 0;
 
   const ctx = {
-    t, u, d: S.dur, sceneId: S.id, sceneIdx: i, fx: [], shake: 0, warm: 0, fov: 50,
+    t, u, d: S.dur, sceneId: S.id, sceneIdx: i, scene: S, speaker: S.speaker || null,
+    words: S.words || [], fx: [], shake: 0, warm: 0, fov: 50,
     camPos: new THREE.Vector3(), camTarget: new THREE.Vector3(),
     setCam: (pos, target, fov = 50) => {
       ctx.camPos.copy(pos);
@@ -132,8 +135,18 @@ function frame(t) {
   cctx.setTransform(1, 0, 0, 1, 0, 0);
   cctx.drawImage(renderer.domElement, 0, 0, CW, CH);
   cctx.scale(CS, CS);
-  const fx = [{ type: 'vignette', k: 0.2 }, ...ctx.fx];
-  const cap = chunks.find((c) => t >= c.start - 0.02 && t < c.end + 0.05) || null;
+  const fx = [{ type: 'vignette', k: episodeMod?.vignette ?? 0.2 }, ...ctx.fx];
+  let cap = null;
+  if (TL.subtitleStyle === 'ps2') {
+    const ws = S.words || [];
+    const s0 = ws.length ? ws[0].start - 0.05 : S.start;
+    const s1 = ws.length ? ws[ws.length - 1].end + 0.32 : S.start + S.dur;
+    if (t >= s0 && t <= Math.min(S.start + S.dur - 0.02, s1)) {
+      cap = { style: 'ps2', text: S.subtitle || S.narration, start: s0, end: s1 };
+    }
+  } else {
+    cap = chunks.find((c) => t >= c.start - 0.02 && t < c.end + 0.05) || null;
+  }
   overlay.draw(fx, cap, t);
   cctx.restore();
 }
@@ -143,6 +156,20 @@ window.showFrame = (t) => { frame(t); };
 
 (async () => {
   TL = await (await fetch(TIMELINE_URL)).json();
+  if (Array.isArray(TL.resolution) && TL.resolution.length === 2) {
+    CUR_W = TL.resolution[0];
+    CUR_H = TL.resolution[1];
+    RW = Math.round((CUR_W / 2) * WEBGL_SCALE);
+    RH = Math.round((CUR_H / 2) * WEBGL_SCALE);
+    CW = Math.round(CUR_W * CS);
+    CH = Math.round(CUR_H * CS);
+    renderer.setSize(RW, RH);
+    camera.aspect = CUR_W / CUR_H;
+    camera.updateProjectionMatrix();
+    comp.width = CW;
+    comp.height = CH;
+    overlay.setSize(CUR_W, CUR_H);
+  }
   const ep = params.get('episode') || TL.episode || 'rope_bridge';
   if (ep === 'rope_bridge') {
     mode = 'rope_bridge';
@@ -154,11 +181,14 @@ window.showFrame = (t) => { frame(t); };
   } else {
     mode = 'episode';
     const mod = await import(`./episodes/${ep}.js`);
-    episodeMod = mod.createEpisode(scene);
+    episodeMod = await mod.createEpisode(scene);
     if (episodeMod.sky) {
       SKY = new THREE.Color(episodeMod.sky);
       scene.background.copy(SKY);
       scene.fog.color.copy(SKY);
+    }
+    if (episodeMod.skyWarm) {
+      SKY_WARM = new THREE.Color(episodeMod.skyWarm);
     }
     if (episodeMod.fog) {
       scene.fog.near = episodeMod.fog[0];
@@ -171,6 +201,7 @@ window.showFrame = (t) => { frame(t); };
   await document.fonts.load('800 80px "PoppinsB"');
   window.TIMELINE = TL;
   document.body.appendChild(comp);
-  comp.style.cssText = 'width:270px;height:480px;position:absolute;left:560px;top:0';
+  const pvW = 270, pvH = Math.round(270 * (CUR_H / CUR_W));
+  comp.style.cssText = `width:${pvW}px;height:${pvH}px;position:absolute;left:${Math.max(560, RW + 20)}px;top:0`;
   window.READY = true;
 })();

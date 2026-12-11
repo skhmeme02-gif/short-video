@@ -1,0 +1,147 @@
+{
+  "title": "The Gym Bro Test \u2014 PS2 Iron Gym Smoothie Bar",
+  "slug": "v03_gym_bro_test",
+  "episode": "v03_gym_bro_test",
+  "engine": "babylon",
+  "fps": 24,
+  "resolution": [
+    1080,
+    1080
+  ],
+  "subtitleStyle": "ps2",
+  "bgm": "upbeat_funk",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+5%",
+    "pitch": "-2Hz"
+  },
+  "voices": {
+    "hero": {
+      "name": "en-US-AndrewMultilingualNeural",
+      "rate": "+5%",
+      "pitch": "-2Hz"
+    },
+    "friend1": {
+      "name": "en-US-AvaMultilingualNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz"
+    },
+    "friend2": {
+      "name": "en-US-AriaNeural",
+      "rate": "+8%",
+      "pitch": "+5Hz"
+    },
+    "tester": {
+      "name": "en-US-BrianMultilingualNeural",
+      "rate": "+3%",
+      "pitch": "-6Hz"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "I only do treadmill! I don't want to get too bulky!",
+      "subtitle": "I only do treadmill! Don't wanna get too bulky!"
+    },
+    {
+      "id": "s02_deadpan",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Accidentally bulky. Like waking up as Arnold.",
+      "subtitle": "...Accidentally bulky. Sure."
+    },
+    {
+      "id": "s03_question",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Plus I skipped leg day because I walked here!",
+      "subtitle": "Plus I skipped leg day because I walked here!"
+    },
+    {
+      "id": "s04_comeback",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Walking is NOT leg day! Sit down!",
+      "subtitle": "Walking is NOT leg day! Sit down!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s05_tester_warn",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Easy. I bench three fifteen. Time for the Gym Bro test.",
+      "subtitle": "Easy. I bench 315. Time for the Gym Bro test."
+    },
+    {
+      "id": "s06_q1",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "You're eating chicken and rice. How much seasoning?",
+      "subtitle": "Plain chicken and rice. How much seasoning?"
+    },
+    {
+      "id": "s07_a1",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Zero. Flavor slows down the protein absorption.",
+      "subtitle": "Zero. Flavor slows down protein absorption.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s08_shock1",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Not even salt?!",
+      "subtitle": "Not even SALT?!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s09_q2",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Your bro is failing a max bench press. What do you yell?",
+      "subtitle": "Your bro's failing a max bench. What do you yell?"
+    },
+    {
+      "id": "s10_a2",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "All you, bro! While lifting ninety percent of it.",
+      "subtitle": "'ALL YOU BRO!' While lifting 90% of it.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s11_group",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Okay, certified gym bro! Give her a compliment.",
+      "subtitle": "Certified gym bro! Give her a compliment.",
+      "sfx": "chime"
+    },
+    {
+      "id": "s12_warm",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Your form looks incredible today.",
+      "subtitle": "Your form looks incredible today."
+    },
+    {
+      "id": "s13_twist",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Thanks! Wanna split a salad and skip weights?",
+      "subtitle": "Thanks! Wanna split a salad and skip weights?",
+      "sfx": "chime"
+    },
+    {
+      "id": "s14_outro",
+      "speaker": "tester",
+      "pad_after": 0.55,
+      "narration": "She just broke his heart. Hit chest.",
+      "subtitle": "She just broke his heart. Go hit chest.",
+      "sfx": "pop"
+    }
+  ]
+}

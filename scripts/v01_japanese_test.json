@@ -1,0 +1,149 @@
+{
+  "title": "The Japanese Test \u2014 PS2 Tokyo Ramen Bar Skit",
+  "slug": "v01_japanese_test",
+  "episode": "v01_japanese_test",
+  "engine": "babylon",
+  "fps": 24,
+  "resolution": [
+    1080,
+    1080
+  ],
+  "subtitleStyle": "ps2",
+  "bgm": "lofi_synth",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+5%",
+    "pitch": "-2Hz"
+  },
+  "voices": {
+    "hero": {
+      "name": "en-US-AndrewMultilingualNeural",
+      "rate": "+5%",
+      "pitch": "-2Hz"
+    },
+    "friend1": {
+      "name": "en-US-AvaMultilingualNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz"
+    },
+    "friend2": {
+      "name": "en-US-AriaNeural",
+      "rate": "+8%",
+      "pitch": "+5Hz"
+    },
+    "tester": {
+      "name": "en-US-BrianMultilingualNeural",
+      "rate": "+3%",
+      "pitch": "-6Hz"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "I poured soy sauce all over my white rice!",
+      "subtitle": "I poured soy sauce all over my white rice!"
+    },
+    {
+      "id": "s02_deadpan",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Right on the rice. In front of the chef.",
+      "subtitle": "...Right on the rice. In front of the chef."
+    },
+    {
+      "id": "s03_question",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Yeah! And I stuck my chopsticks straight up!",
+      "subtitle": "Yeah! And I stuck my chopsticks straight up!"
+    },
+    {
+      "id": "s04_comeback",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "That's a funeral ritual! Put them down!",
+      "subtitle": "That's a FUNERAL ritual! Put them down!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s05_tester_warn",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Careful. I lived in Shibuya. Let's run the Japanese test.",
+      "subtitle": "Careful. I lived in Shibuya. Time for the Japanese test."
+    },
+    {
+      "id": "s06_q1",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Your ramen arrives piping hot. How do you eat it?",
+      "subtitle": "Your ramen arrives piping hot. How do you eat it?"
+    },
+    {
+      "id": "s07_a1",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Slurp it as loud as humanly possible.",
+      "subtitle": "Slurp it as LOUD as humanly possible.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s08_shock1",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Loud on purpose?!",
+      "subtitle": "LOUD on purpose?!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s09_q2",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "You leave a twenty percent tip on the counter. What happens?",
+      "subtitle": "You leave a 20% tip on the counter. What happens?"
+    },
+    {
+      "id": "s10_a2",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "The waiter sprints three blocks to give it back.",
+      "subtitle": "The waiter sprints three blocks to give it back.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s11_group",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Okay, he's really Japanese. Teach me something polite!",
+      "subtitle": "Okay, he's really Japanese. Teach me something polite!",
+      "sfx": "chime"
+    },
+    {
+      "id": "s12_warm",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Arigato gozaimasu.",
+      "subtitle": "Arigato gozaimasu.",
+      "tts_text": "Ah-ree-gah-toh goh-zah-ee-mah-soo."
+    },
+    {
+      "id": "s13_twist",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Ooh! Domo Konichiwa!",
+      "subtitle": "Ooh! Domo Konnichiwa!",
+      "sfx": "chime",
+      "tts_text": "Ooh! Doh-moh Koh-nee-chee-wah!"
+    },
+    {
+      "id": "s14_outro",
+      "speaker": "tester",
+      "pad_after": 0.55,
+      "narration": "That means thank you hello. We're never coming back.",
+      "subtitle": "That means 'thank you hello.' Never coming back.",
+      "sfx": "pop"
+    }
+  ]
+}

@@ -8,7 +8,46 @@ Designed from the ground up to be **model-agnostic** — including compact local
 
 ---
 
-## Included Episodes (11 Complete 3D Explainers)
+## Retro-PS2 Comedy Shorts — Babylon.js 9.39 + OpenSCAD (12 Episodes)
+
+![PS2 Viral Shorts 10-Pack](docs/viral_10pack_grid.jpg)
+
+Powered by **Babylon.js 9.39 + compiled OpenSCAD CSG STLs (`assets/scad/*.scad` → `web/assets/**/*.stl`) + `ReflectionProbe` IBL + linear-space PBR + `DefaultRenderingPipeline` HDR bloom/FXAA/sharpen + 33³ `.cube` film LUT (`src/grade.py`)**:
+
+- **`brazil_test`** (*The Brazilian Test*, 35 scenes, Rio Copacabana Beach Bar)
+- **`italian_test`** (*The Italian Test*, 35 scenes, Roman Piazza Espresso Bar + Colosseum + Vespas)
+- **10-Video 2026 Viral Pack (`web/episodes_babylon/ps2_pack.js`, 14 scenes each):**
+  1. `v01_japanese_test` — *The Japanese Test* (Tokyo Shibuya Ramen Bar + Torii Gate)
+  2. `v02_mexican_test` — *The Mexican Test* (Oaxaca Taco Stand Plaza + Papel Picado)
+  3. `v03_gym_bro_test` — *The Gym Bro Test* (Open-Air Iron Gym Smoothie Bar)
+  4. `v04_remote_work_pov` — *POV: Work From Home* (Rooftop Coffee Bar + Slack Laptops)
+  5. `v05_airport_dad_test` — *The Airport Dad Test* (Gate B-12 + Parked Jetliner)
+  6. `v06_broke_finance_pov` — *POV: Trying To Save Money* (Matcha Café + Interactive `DECLINED` Terminal)
+  7. `v07_first_date_test` — *The First Date Test* (Golden-Hour Rooftop Bistro + Fairy Lights)
+  8. `v08_ai_office_2026` — *POV: Everyone Uses AI At Work* (Neon Startup Bar)
+  9. `v09_french_test` — *The French Test* (Parisian Seine Sidewalk Café + 3D Eiffel Tower)
+  10. `v10_gaming_squad_pov` — *POV: "Just One More Game"* (Neon CRT Arcade → `06:30 AM` Sunrise Flip)
+
+### Instant Zero-Render Local Preview (Live 3D WebGL)
+Clone/pull the repo and preview **all 23 episodes immediately in your browser** (even before rendering any MP4s):
+```bash
+npm install
+npm run preview
+# Open http://localhost:8765 — click any episode for Live 3D WebGL playback or rendered MP4s!
+```
+
+To generate voiceover, audio, smoke test, and render any episode locally (e.g. `v01_japanese_test`):
+```bash
+python3 src/tts.py scripts/v01_japanese_test.json build/v01_japanese_test
+python3 src/audio.py build/v01_japanese_test
+node src/smoke.mjs --build-dir build/v01_japanese_test
+node src/render.mjs --build-dir build/v01_japanese_test --chunks 4 --run 0,1
+node src/render.mjs --build-dir build/v01_japanese_test --chunks 4 --run 2,3 --mux
+```
+
+---
+
+## Included Engineering Episodes — Three.js (11 Explainers)
 
 1. **`rope_bridge`** (*Why Every Rope Bridge Sags in the Middle*, 19 scenes, 116.8s) — full-length suspension physics breakdown
 2. **`arch_bridge`** (*Why Every Stone Arch Bridge Needs a Keystone*, 6 scenes)
@@ -22,7 +61,7 @@ Designed from the ground up to be **model-agnostic** — including compact local
 10. **`triangle_truss`** (*Why Every Bridge Tower Is Made of Triangles*, 6 scenes)
 11. **`lighthouse_base`** (*Why Every Lighthouse Is Wide at the Bottom*, 6 scenes)
 
-Batch-generate or render any subset of the 10 episodes:
+Batch-generate or render any subset of the 10 engineering episodes:
 ```bash
 node src/batch.mjs --step tts,audio
 node src/batch.mjs --step smoke

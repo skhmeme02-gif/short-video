@@ -1,0 +1,276 @@
+{
+  "title": "The Brazilian Test — PS2 Copacabana Skit",
+  "slug": "brazil_test",
+  "episode": "brazil_test",
+  "engine": "babylon",
+  "fps": 24,
+  "resolution": [1080, 1080],
+  "subtitleStyle": "ps2",
+  "bgm": "bossa_beach",
+  "voice": { "name": "en-US-AndrewMultilingualNeural", "rate": "+4%", "pitch": "-1Hz" },
+  "voices": {
+    "brazil": { "name": "en-US-AndrewMultilingualNeural", "rate": "+3%", "pitch": "-2Hz" },
+    "maddy":  { "name": "en-US-AvaMultilingualNeural",    "rate": "+6%", "pitch": "+4Hz" },
+    "curly":  { "name": "en-US-AriaNeural",               "rate": "+8%", "pitch": "+5Hz" },
+    "tester": { "name": "en-US-BrianMultilingualNeural",  "rate": "+2%", "pitch": "-6Hz" }
+  },
+  "scenes": [
+    {
+      "id": "s01_spanish",
+      "speaker": "maddy",
+      "pad_after": 0.45,
+      "narration": "Say something in Spanish!",
+      "subtitle": "Say something in Spanish!"
+    },
+    {
+      "id": "s02_portuguese",
+      "speaker": "brazil",
+      "pad_after": 0.35,
+      "narration": "Portuguese. We speak Portuguese.",
+      "subtitle": "...Portuguese. We speak Portuguese."
+    },
+    {
+      "id": "s03_same_thing",
+      "speaker": "maddy",
+      "pad_after": 0.30,
+      "narration": "Isn't that the same thing?",
+      "subtitle": "Isn't that the same thing?"
+    },
+    {
+      "id": "s04_german",
+      "speaker": "brazil",
+      "pad_after": 0.45,
+      "sfx": "pop",
+      "narration": "Is English the same as German?",
+      "subtitle": "Is English the same as German?"
+    },
+    {
+      "id": "s05_careful",
+      "speaker": "tester",
+      "pad_after": 0.30,
+      "narration": "Careful. Never say that to a Brazilian.",
+      "subtitle": "Careful. Never say that to a Brazilian."
+    },
+    {
+      "id": "s06_how_know",
+      "speaker": "maddy",
+      "pad_after": 0.28,
+      "narration": "And how would you know?",
+      "subtitle": "And how would you know?"
+    },
+    {
+      "id": "s07_grandma",
+      "speaker": "tester",
+      "pad_after": 0.35,
+      "narration": "My grandma is Brazilian. I know the test.",
+      "subtitle": "My grandma is Brazilian. I know the test."
+    },
+    {
+      "id": "s08_go_ahead",
+      "speaker": "brazil",
+      "pad_after": 0.30,
+      "narration": "A test? Go ahead.",
+      "subtitle": "A test? Go ahead."
+    },
+    {
+      "id": "s09_showers",
+      "speaker": "tester",
+      "pad_after": 0.28,
+      "narration": "How many showers a day?",
+      "subtitle": "How many showers a day?"
+    },
+    {
+      "id": "s10_two_showers",
+      "speaker": "brazil",
+      "pad_after": 0.32,
+      "narration": "At least two. More when it's hot.",
+      "subtitle": "At least two. More when it's hot."
+    },
+    {
+      "id": "s11_more",
+      "speaker": "curly",
+      "pad_after": 0.38,
+      "sfx": "alert",
+      "narration": "MORE?!",
+      "subtitle": "MORE?!"
+    },
+    {
+      "id": "s12_real_br",
+      "speaker": "tester",
+      "pad_after": 0.32,
+      "sfx": "chime",
+      "narration": "Real Brazilian. Next question.",
+      "subtitle": "Real Brazilian. Next question."
+    },
+    {
+      "id": "s13_lunch",
+      "speaker": "tester",
+      "pad_after": 0.28,
+      "narration": "You just had lunch at work. What do you do?",
+      "subtitle": "You just had lunch at work. What do you do?"
+    },
+    {
+      "id": "s14_brush",
+      "speaker": "brazil",
+      "pad_after": 0.32,
+      "narration": "Brush my teeth. In the office bathroom.",
+      "subtitle": "Brush my teeth. In the office bathroom."
+    },
+    {
+      "id": "s15_at_work",
+      "speaker": "maddy",
+      "pad_after": 0.35,
+      "sfx": "alert",
+      "narration": "At WORK?",
+      "subtitle": "At WORK?"
+    },
+    {
+      "id": "s16_toothbrush",
+      "speaker": "brazil",
+      "pad_after": 0.38,
+      "sfx": "wood",
+      "narration": "Everybody does it. Toothbrush in the bag.",
+      "subtitle": "Everybody does it. Toothbrush in the bag."
+    },
+    {
+      "id": "s17_tp_q",
+      "speaker": "tester",
+      "pad_after": 0.30,
+      "narration": "Toilet paper. Where does it go?",
+      "subtitle": "Toilet paper. Where does it go?"
+    },
+    {
+      "id": "s18_tp_bin",
+      "speaker": "brazil",
+      "pad_after": 0.30,
+      "narration": "In the little bin next to it. Not in the toilet.",
+      "subtitle": "In the little bin next to it. Not in the toilet."
+    },
+    {
+      "id": "s19_why",
+      "speaker": "curly",
+      "pad_after": 0.35,
+      "sfx": "alert",
+      "narration": "Why?!",
+      "subtitle": "Why?!"
+    },
+    {
+      "id": "s20_pipes",
+      "speaker": "brazil",
+      "pad_after": 0.48,
+      "narration": "The pipes. Trust me. The pipes.",
+      "subtitle": "The pipes. Trust me. The pipes."
+    },
+    {
+      "id": "s21_really_br",
+      "speaker": "maddy",
+      "pad_after": 0.35,
+      "narration": "Okay, he's really Brazilian.",
+      "subtitle": "Okay, he's really Brazilian."
+    },
+    {
+      "id": "s22_laugh_q",
+      "speaker": "tester",
+      "pad_after": 0.38,
+      "narration": "Not yet. How do you laugh in a text?",
+      "subtitle": "Not yet. How do you laugh in a text?"
+    },
+    {
+      "id": "s23_kkkkkk",
+      "speaker": "brazil",
+      "pad_after": 0.42,
+      "narration": "K. K. K. K. K. K.",
+      "tts_text": "K. K. K. K. K. K.",
+      "subtitle": "K. K. K. K. K. K."
+    },
+    {
+      "id": "s24_letter",
+      "speaker": "curly",
+      "pad_after": 0.25,
+      "sfx": "pop",
+      "narration": "That's a letter.",
+      "subtitle": "That's a letter."
+    },
+    {
+      "id": "s25_laugh",
+      "speaker": "brazil",
+      "pad_after": 0.22,
+      "narration": "That's a laugh.",
+      "subtitle": "That's a laugh."
+    },
+    {
+      "id": "s26_our_haha",
+      "speaker": "brazil",
+      "pad_after": 0.32,
+      "narration": "Kkkkk is our haha.",
+      "tts_text": "K, K, K, K, K is our ha ha.",
+      "subtitle": "Kkkkk is our haha."
+    },
+    {
+      "id": "s27_text_me",
+      "speaker": "maddy",
+      "pad_after": 0.30,
+      "narration": "Okay, Brazil. Text me later.",
+      "subtitle": "Okay, Brazil. Text me later."
+    },
+    {
+      "id": "s28_voice_note",
+      "speaker": "brazil",
+      "pad_after": 0.30,
+      "narration": "I'll send you a voice note.",
+      "subtitle": "I'll send you a voice note."
+    },
+    {
+      "id": "s29_seven_min",
+      "speaker": "tester",
+      "pad_after": 0.28,
+      "narration": "Careful. His voice notes are seven minutes long.",
+      "subtitle": "Careful. His voice notes are seven minutes long."
+    },
+    {
+      "id": "s30_eight",
+      "speaker": "brazil",
+      "pad_after": 0.32,
+      "narration": "Eight. I have a lot to say.",
+      "subtitle": "Eight. I have a lot to say."
+    },
+    {
+      "id": "s31_passed",
+      "speaker": "curly",
+      "pad_after": 0.40,
+      "sfx": "chime",
+      "narration": "Okay, you passed. Say something nice to Maddy. In Portuguese.",
+      "subtitle": "Okay, you passed. Say something nice to Maddy. In Portuguese."
+    },
+    {
+      "id": "s32_linda",
+      "speaker": "brazil",
+      "pad_after": 0.55,
+      "narration": "Você é linda.",
+      "subtitle": "Você é linda."
+    },
+    {
+      "id": "s33_gracias",
+      "speaker": "maddy",
+      "pad_after": 0.55,
+      "sfx": "chime",
+      "narration": "Gracias!",
+      "subtitle": "Gracias!"
+    },
+    {
+      "id": "s34_again",
+      "speaker": "brazil",
+      "pad_after": 0.45,
+      "sfx": "alert",
+      "narration": "She did it again.",
+      "subtitle": "...She did it again."
+    },
+    {
+      "id": "s35_obrigada",
+      "speaker": "tester",
+      "pad_after": 0.85,
+      "narration": "Obrigada, Maddy. It's obrigada.",
+      "subtitle": "Obrigada, Maddy. It's obrigada."
+    }
+  ]
+}

@@ -18,7 +18,11 @@ const relTimeline = '/' + path.relative(ROOT, path.join(BUILD_DIR, 'timeline.jso
 const MIME = {
   '.html': 'text/html', '.js': 'application/javascript', '.mjs': 'application/javascript',
   '.json': 'application/json', '.ttf': 'font/ttf', '.css': 'text/css', '.png': 'image/png',
+  '.stl': 'model/stl', '.wasm': 'application/wasm', '.env': 'application/octet-stream',
 };
+
+const tlMeta = JSON.parse(fs.readFileSync(path.join(BUILD_DIR, 'timeline.json'), 'utf8'));
+const pageHtml = tlMeta.engine === 'babylon' ? '/web/babylon.html' : '/web/index.html';
 
 function startServer() {
   return new Promise((resolve) => {
@@ -46,8 +50,8 @@ await page.setViewport({ width: 900, height: 1000, deviceScaleFactor: 1 });
 page.on('pageerror', (e) => errors.push('PAGEERROR: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()); });
 
-await page.goto(`http://127.0.0.1:${port}/web/index.html?timeline=${encodeURIComponent(relTimeline)}`, { waitUntil: 'networkidle0' });
-await page.waitForFunction(() => window.READY === true, { timeout: 30000 });
+await page.goto(`http://127.0.0.1:${port}${pageHtml}?timeline=${encodeURIComponent(relTimeline)}`, { waitUntil: 'networkidle0' });
+await page.waitForFunction(() => window.READY === true, { timeout: 45000 });
 const tl = await page.evaluate(() => window.TIMELINE);
 
 const samples = [];

@@ -1,0 +1,147 @@
+{
+  "title": "POV: Everyone Uses AI At Work \u2014 PS2 Startup Bar",
+  "slug": "v08_ai_office_2026",
+  "episode": "v08_ai_office_2026",
+  "engine": "babylon",
+  "fps": 24,
+  "resolution": [
+    1080,
+    1080
+  ],
+  "subtitleStyle": "ps2",
+  "bgm": "lofi_synth",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+5%",
+    "pitch": "-2Hz"
+  },
+  "voices": {
+    "hero": {
+      "name": "en-US-AndrewMultilingualNeural",
+      "rate": "+5%",
+      "pitch": "-2Hz"
+    },
+    "friend1": {
+      "name": "en-US-AvaMultilingualNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz"
+    },
+    "friend2": {
+      "name": "en-US-AriaNeural",
+      "rate": "+8%",
+      "pitch": "+5Hz"
+    },
+    "tester": {
+      "name": "en-US-BrianMultilingualNeural",
+      "rate": "+3%",
+      "pitch": "-6Hz"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "I stayed up all night writing this report from scratch!",
+      "subtitle": "I stayed up all night writing this from scratch!"
+    },
+    {
+      "id": "s02_deadpan",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Paragraph one literally says 'In today's fast-paced landscape.'",
+      "subtitle": "Line 1 says 'In today's fast-paced landscape.'"
+    },
+    {
+      "id": "s03_question",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Hey! Maybe I just really like the word delve!",
+      "subtitle": "Hey! Maybe I just really like the word 'delve'!"
+    },
+    {
+      "id": "s04_comeback",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Nobody in human history has ever said 'tapestry of synergy'!",
+      "subtitle": "Nobody has EVER said 'tapestry of synergy'!",
+      "sfx": "pop"
+    },
+    {
+      "id": "s05_tester_warn",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Tech lead here. Let's run the 2026 AI Office test.",
+      "subtitle": "Tech lead here. 2026 AI Office test."
+    },
+    {
+      "id": "s06_q1",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "How many em-dashes are in a three-sentence Slack message?",
+      "subtitle": "How many em-dashes in a 3-line Slack message?"
+    },
+    {
+      "id": "s07_a1",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Fourteen. Plus six rocket emojis.",
+      "subtitle": "Fourteen. Plus six rocket emojis.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s08_shock1",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Six rockets for a lunch invite?!",
+      "subtitle": "Six rockets for a lunch invite?!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s09_q2",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "You turn a two-word bullet into a five-page deck. How?",
+      "subtitle": "Turn 2 words into a 5-page deck. How?"
+    },
+    {
+      "id": "s10_a2",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "AI expands it. Then my boss's AI summarizes it back to two words.",
+      "subtitle": "My AI expands it. Boss's AI shrinks it back!",
+      "sfx": "pop"
+    },
+    {
+      "id": "s11_group",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Wait\u2014didn't the CEO just reply to your report?",
+      "subtitle": "Wait\u2014the CEO just replied to your report!",
+      "sfx": "chime"
+    },
+    {
+      "id": "s12_warm",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Yes! He loved my authentic human voice!",
+      "subtitle": "Yes! He loved my authentic human voice!"
+    },
+    {
+      "id": "s13_twist",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Read his first line: 'Certainly! Here is an enthusiastic reply!'",
+      "subtitle": "Line 1: 'Certainly! Here is an enthusiastic reply!'",
+      "sfx": "alert"
+    },
+    {
+      "id": "s14_outro",
+      "speaker": "tester",
+      "pad_after": 0.55,
+      "narration": "Two chatbots just gave each other a raise.",
+      "subtitle": "Two chatbots just gave each other a raise.",
+      "sfx": "pop"
+    }
+  ]
+}

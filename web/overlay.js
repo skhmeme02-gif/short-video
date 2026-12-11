@@ -24,7 +24,8 @@ export function buildChunks(words, maxWords = 2, maxChars = 13) {
 }
 
 export class Overlay {
-  constructor(ctx) { this.ctx = ctx; }
+  constructor(ctx, w = W, h = H) { this.ctx = ctx; this.W = w; this.H = h; }
+  setSize(w, h) { this.W = w; this.H = h; }
 
   draw(fx, caption, t) {
     const c = this.ctx;
@@ -35,7 +36,51 @@ export class Overlay {
       if (fn) fn.call(this, f, t);
       c.restore();
     }
-    if (caption) this._caption(caption, t);
+    if (caption) {
+      if (caption.style === 'ps2') this._ps2Caption(caption);
+      else this._caption(caption, t);
+    }
+  }
+
+  _ps2Caption(ch) {
+    const c = this.ctx;
+    const w = this.W, h = this.H;
+    const text = ch.text;
+    if (!text) return;
+    c.save();
+    const fs = Math.round(h * 0.044);
+    c.font = `700 ${fs}px ${FONT}`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.lineJoin = 'round';
+    const maxW = w * 0.86;
+    const words = text.split(/\s+/);
+    const lines = [];
+    let cur = '';
+    for (const wd of words) {
+      const cand = cur ? cur + ' ' + wd : wd;
+      if (cur && c.measureText(cand).width > maxW) {
+        lines.push(cur);
+        cur = wd;
+      } else {
+        cur = cand;
+      }
+    }
+    if (cur) lines.push(cur);
+    const lineH = fs * 1.22;
+    const baseY = h * 0.91 - (lines.length - 1) * lineH * 0.5;
+    lines.forEach((line, idx) => {
+      const y = baseY + idx * lineH;
+      c.lineWidth = Math.max(9, Math.round(fs * 0.25));
+      c.strokeStyle = 'rgba(0,0,0,0.45)';
+      c.strokeText(line, w / 2, y + 3);
+      c.lineWidth = Math.max(8, Math.round(fs * 0.22));
+      c.strokeStyle = '#090909';
+      c.strokeText(line, w / 2, y);
+      c.fillStyle = '#ffee22';
+      c.fillText(line, w / 2, y);
+    });
+    c.restore();
   }
 
   _caption(ch, t) {
@@ -43,11 +88,11 @@ export class Overlay {
     const age = t - ch.start;
     const s = 0.86 + 0.14 * pop(age, 0.12);
     c.save();
-    c.translate(W / 2, 1385);
+    c.translate(this.W / 2, Math.round(this.H * (1385 / 1920)));
     c.scale(s, s);
     let fs = 78;
     c.font = `700 ${fs}px ${FONT}`;
-    while (c.measureText(ch.text).width > 860 && fs > 50) { fs -= 4; c.font = `700 ${fs}px ${FONT}`; }
+    while (c.measureText(ch.text).width > this.W * 0.80 && fs > 50) { fs -= 4; c.font = `700 ${fs}px ${FONT}`; }
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
     c.lineWidth = 15; c.strokeStyle = 'rgba(0,0,0,0.35)'; c.strokeText(ch.text, 0, 6);
     c.lineWidth = 12; c.strokeStyle = '#121212'; c.strokeText(ch.text, 0, 0);
@@ -56,12 +101,12 @@ export class Overlay {
   }
 
   _vignette(f) {
-    const c = this.ctx;
-    const g = c.createRadialGradient(W / 2, H * 0.45, W * 0.45, W / 2, H * 0.5, H * 0.75);
+    const c = this.ctx, w = this.W, h = this.H;
+    const g = c.createRadialGradient(w / 2, h * 0.45, w * 0.45, w / 2, h * 0.5, h * 0.75);
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(40,25,10,${f.k ?? 0.22})`);
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
   }
-  _tint(f) { this.ctx.fillStyle = f.color; this.ctx.fillRect(0, 0, W, H); }
+  _tint(f) { this.ctx.fillStyle = f.color; this.ctx.fillRect(0, 0, this.W, this.H); }
 
   _alert(f, t) { // red circle "!" badge
     const c = this.ctx, s = pop(t - f.t0) * (f.scale ?? 1);

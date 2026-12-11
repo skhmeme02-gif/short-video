@@ -1,0 +1,149 @@
+{
+  "title": "The Mexican Test \u2014 PS2 Oaxaca Taco Stand Skit",
+  "slug": "v02_mexican_test",
+  "episode": "v02_mexican_test",
+  "engine": "babylon",
+  "fps": 24,
+  "resolution": [
+    1080,
+    1080
+  ],
+  "subtitleStyle": "ps2",
+  "bgm": "upbeat_funk",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+5%",
+    "pitch": "-2Hz"
+  },
+  "voices": {
+    "hero": {
+      "name": "en-US-AndrewMultilingualNeural",
+      "rate": "+5%",
+      "pitch": "-2Hz"
+    },
+    "friend1": {
+      "name": "en-US-AvaMultilingualNeural",
+      "rate": "+7%",
+      "pitch": "+4Hz"
+    },
+    "friend2": {
+      "name": "en-US-AriaNeural",
+      "rate": "+8%",
+      "pitch": "+5Hz"
+    },
+    "tester": {
+      "name": "en-US-BrianMultilingualNeural",
+      "rate": "+3%",
+      "pitch": "-6Hz"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Can I get a hard-shell taco with yellow cheddar?",
+      "subtitle": "Can I get a hard-shell taco with yellow cheddar?"
+    },
+    {
+      "id": "s02_deadpan",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Yellow cheddar. On a corn tortilla.",
+      "subtitle": "...Yellow cheddar. At an Oaxaca taco stand."
+    },
+    {
+      "id": "s03_question",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Yes! And make the salsa super mild please!",
+      "subtitle": "Yes! And make the salsa super mild please!"
+    },
+    {
+      "id": "s04_comeback",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Mild salsa is just cold tomato soup!",
+      "subtitle": "Mild salsa is just cold tomato soup!",
+      "sfx": "pop"
+    },
+    {
+      "id": "s05_tester_warn",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "Hold on. My abuela's from Oaxaca. Run the Mexican test.",
+      "subtitle": "Hold on. My abuela's from Oaxaca. Mexican test."
+    },
+    {
+      "id": "s06_q1",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "You wake up with a fever, cough, and a broken arm. The cure?",
+      "subtitle": "Fever, cough, and a broken arm. What's the cure?"
+    },
+    {
+      "id": "s07_a1",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Vicks VapoRub and a sprite. Next question.",
+      "subtitle": "Vicks VapoRub and a Sprite. Next question.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s08_shock1",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "On a broken arm?!",
+      "subtitle": "On a BROKEN ARM?!",
+      "sfx": "alert"
+    },
+    {
+      "id": "s09_q2",
+      "speaker": "tester",
+      "pad_after": 0.22,
+      "narration": "The party starts at seven PM. When do you show up?",
+      "subtitle": "The party starts at 7 PM. When do you show up?"
+    },
+    {
+      "id": "s10_a2",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Nine thirty. And nobody's even showered yet.",
+      "subtitle": "9:30. And nobody's even showered yet.",
+      "sfx": "pop"
+    },
+    {
+      "id": "s11_group",
+      "speaker": "friend2",
+      "pad_after": 0.22,
+      "narration": "Okay, he's really Mexican! Say something nice to her.",
+      "subtitle": "Okay, he's really Mexican! Say something nice!",
+      "sfx": "chime"
+    },
+    {
+      "id": "s12_warm",
+      "speaker": "hero",
+      "pad_after": 0.22,
+      "narration": "Eres muy bonita.",
+      "subtitle": "Eres muy bonita.",
+      "tts_text": "Eh-rehs mwee boh-nee-tah."
+    },
+    {
+      "id": "s13_twist",
+      "speaker": "friend1",
+      "pad_after": 0.22,
+      "narration": "Aww! Obrigada!",
+      "subtitle": "Aww! Obrigada!",
+      "sfx": "chime",
+      "tts_text": "Aww! Oh-bree-gah-dah!"
+    },
+    {
+      "id": "s14_outro",
+      "speaker": "tester",
+      "pad_after": 0.55,
+      "narration": "Now she speaks Portuguese. Unbelievable.",
+      "subtitle": "NOW she speaks Portuguese. Unbelievable.",
+      "sfx": "pop"
+    }
+  ]
+}
