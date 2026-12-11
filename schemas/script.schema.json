@@ -8,6 +8,7 @@
   "properties": {
     "title": { "type": "string", "minLength": 1 },
     "slug": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "episode": { "type": "string", "pattern": "^[a-z0-9_]+$" },
     "fps": { "type": "integer", "minimum": 12, "maximum": 60, "default": 24 },
     "resolution": {
       "type": "array",

@@ -31,8 +31,10 @@ for (const f of ['web/index.html', 'web/main.js', 'web/world.js', 'web/scenes.js
 }
 
 console.log('3. Checking JS & Python syntax...');
+const epDir = path.join(ROOT, 'web', 'episodes');
+const epFiles = fs.existsSync(epDir) ? fs.readdirSync(epDir).filter((x) => x.endsWith('.js')).map((x) => `web/episodes/${x}`) : [];
 for (const f of ['src/chrome.mjs', 'src/smoke.mjs', 'src/render.mjs', 'src/check.mjs',
-  'web/world.js', 'web/overlay.js', 'web/scenes.js', 'web/main.js']) {
+  'web/world.js', 'web/kit.js', 'web/overlay.js', 'web/scenes.js', 'web/main.js', ...epFiles]) {
   try { execFileSync('node', ['--check', path.join(ROOT, f)], { stdio: 'pipe' }); ok(`syntax: ${f}`); }
   catch (e) { fail(`syntax error in ${f}: ${e.stderr?.toString() || e.message}`); }
 }

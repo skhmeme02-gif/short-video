@@ -1,0 +1,46 @@
+{
+  "title": "Why Every Stone Arch Bridge Needs a Keystone",
+  "slug": "arch_bridge",
+  "episode": "arch_bridge",
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "voice": { "name": "en-US-AndrewNeural", "rate": "+14%", "pitch": "+0Hz" },
+  "scenes": [
+    {
+      "id": "flat_slab",
+      "pad_after": 0.2,
+      "sfx": "crack",
+      "narration": "Lay a flat stone slab across a river, and the moment you walk to the middle, it snaps in half."
+    },
+    {
+      "id": "stone_weak",
+      "pad_after": 0.2,
+      "sfx": "alert",
+      "narration": "Stone is crazy strong when you crush it, but awful when you stretch it."
+    },
+    {
+      "id": "curve_gap",
+      "pad_after": 0.2,
+      "sfx": "wood",
+      "narration": "So you stack curved wedge stones from both banks, leaning inward toward the center."
+    },
+    {
+      "id": "keystone_drop",
+      "pad_after": 0.25,
+      "sfx": "pop",
+      "narration": "Then you drop one final wedge right into the top gap. That's the keystone."
+    },
+    {
+      "id": "compression_card",
+      "pad_after": 0.25,
+      "sfx": "whoosh",
+      "narration": "Instead of bending, your weight squeezes every stone tighter sideways into the solid cliffs."
+    },
+    {
+      "id": "keystone_outro",
+      "pad_after": 0.6,
+      "sfx": "chime",
+      "narration": "No glue, no steel, just pure squeeze. And that one top stone locks the whole bridge together."
+    }
+  ]
+}

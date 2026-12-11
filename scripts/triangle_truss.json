@@ -1,0 +1,46 @@
+{
+  "title": "Why Every Bridge Tower Is Made of Triangles",
+  "slug": "triangle_truss",
+  "episode": "triangle_truss",
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "voice": { "name": "en-US-AndrewNeural", "rate": "+14%", "pitch": "+0Hz" },
+  "scenes": [
+    {
+      "id": "square_frame",
+      "pad_after": 0.2,
+      "sfx": "wood",
+      "narration": "Bolt four steel beams into a neat square frame, and straight down it holds weight just fine."
+    },
+    {
+      "id": "side_push",
+      "pad_after": 0.2,
+      "sfx": "crack",
+      "narration": "Now push sideways from one corner. The bolts act like hinges, and the whole square folds flat like a cardboard box."
+    },
+    {
+      "id": "add_diagonal",
+      "pad_after": 0.2,
+      "sfx": "pop",
+      "narration": "Now bolt just one diagonal beam corner to corner, slicing that wobbly square into two triangles."
+    },
+    {
+      "id": "truss_card",
+      "pad_after": 0.25,
+      "sfx": "whoosh",
+      "narration": "A triangle is the only polygon that cannot change shape unless you stretch or snap one of its sides."
+    },
+    {
+      "id": "truss_bridge",
+      "pad_after": 0.2,
+      "sfx": "wood",
+      "narration": "Stack those triangles across a canyon, and heavy loads flow cleanly down every beam as pure push and pull."
+    },
+    {
+      "id": "truss_outro",
+      "pad_after": 0.6,
+      "sfx": "chime",
+      "narration": "Cranes, radio towers, and steel bridges all use the same secret: triangles refuse to fold."
+    }
+  ]
+}

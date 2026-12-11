@@ -1,0 +1,46 @@
+{
+  "title": "Why Every Bridge Has Metal Teeth",
+  "slug": "rail_gaps",
+  "episode": "rail_gaps",
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "voice": { "name": "en-US-AndrewNeural", "rate": "+14%", "pitch": "+0Hz" },
+  "scenes": [
+    {
+      "id": "solid_bridge",
+      "pad_after": 0.2,
+      "sfx": "whoosh",
+      "narration": "Pour one solid, seamless concrete bridge deck from cliff to cliff, and at first the ride is silky smooth."
+    },
+    {
+      "id": "summer_heat",
+      "pad_after": 0.2,
+      "sfx": "crack",
+      "narration": "Then a hundred degree summer hits. Steel and concrete expand, pushing outward with unstoppable force until the deck buckles upward."
+    },
+    {
+      "id": "cut_gap",
+      "pad_after": 0.2,
+      "sfx": "alert",
+      "narration": "So engineers intentionally slice gaps right through the roadway, giving the bridge room to breathe."
+    },
+    {
+      "id": "finger_teeth",
+      "pad_after": 0.2,
+      "sfx": "pop",
+      "narration": "To keep tires from dropping into the slot, they lock heavy steel combs across the cut. That's an expansion joint."
+    },
+    {
+      "id": "thermal_card",
+      "pad_after": 0.25,
+      "sfx": "creak",
+      "narration": "In summer, the metal teeth slide close together. In winter, they pull back apart without ever breaking the road."
+    },
+    {
+      "id": "gap_outro",
+      "pad_after": 0.6,
+      "sfx": "chime",
+      "narration": "So next time your car thumps over those steel teeth, remember: that tiny gap saves the whole bridge."
+    }
+  ]
+}

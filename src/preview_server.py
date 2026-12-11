@@ -1,16 +1,30 @@
-"""HTTP/1.1 Range-streaming preview server (200/206 + HEAD) for rendered video + live 3D WebGL view."""
-import http.server, json, mimetypes, os, re, socketserver, sys
+"""HTTP/1.1 Range-streaming gallery preview server (200/206 + HEAD) for all rendered episodes + live 3D WebGL."""
+import glob, http.server, json, mimetypes, os, re, socketserver, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 
 
-def _episode_meta():
-    tl_path = os.path.join(ROOT, "build", "timeline.json")
-    if os.path.isfile(tl_path):
-        tl = json.load(open(tl_path))
-        return tl.get("slug", "rope_bridge"), tl.get("title", "3D Short Video")
-    return "rope_bridge", "3D Short Video"
+def _list_episodes():
+    items = []
+    out_dir = os.path.join(ROOT, "out")
+    if not os.path.isdir(out_dir):
+        return items
+    for mp4 in sorted(glob.glob(os.path.join(out_dir, "*_1080p.mp4"))):
+        slug = os.path.basename(mp4).replace("_1080p.mp4", "")
+        title = slug.replace("_", " ").title()
+        ep = slug
+        tl_rel = "/build/timeline.json"
+        for cand in [os.path.join(ROOT, "build", slug, "timeline.json"), os.path.join(ROOT, "scripts", f"{slug}.json")]:
+            if os.path.isfile(cand):
+                meta = json.load(open(cand))
+                title = meta.get("title", title)
+                ep = meta.get("episode", slug)
+                if cand.endswith("timeline.json"):
+                    tl_rel = f"/build/{slug}/timeline.json"
+                break
+        items.append({"slug": slug, "title": title, "episode": ep, "timeline": tl_rel})
+    return items
 
 
 class RangeHandler(http.server.SimpleHTTPRequestHandler):
@@ -29,22 +43,56 @@ class RangeHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path in ("/", "/index.html"):
-            slug, title = _episode_meta()
-            html = f"""<!doctype html><html><head><meta charset="utf-8"><title>{title} — Preview</title>
-<style>body{{margin:0;background:#121318;color:#eef;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:20px;gap:14px}}
-video{{height:78vh;aspect-ratio:9/16;border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.6);background:#000}}
+            eps = _list_episodes()
+            eps_json = json.dumps(eps)
+            html = f"""<!doctype html><html><head><meta charset="utf-8"><title>3D Engineering Shorts Gallery</title>
+<style>
+*{{box-sizing:border-box}}body{{margin:0;background:#101218;color:#eef;font-family:system-ui,sans-serif;display:flex;min-height:100vh}}
+.side{{width:340px;background:#171a24;border-right:1px solid #282d3e;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}}
+.side h2{{margin:0 0 8px;font-size:17px;color:#ffd21f}}
+.ep{{background:#202433;border:1px solid #2e3449;border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;color:#eef;font-size:14px}}
+.ep:hover,.ep.act{{background:#2c334a;border-color:#b8f227}}
+.ep small{{display:block;color:#99a3b8;font-size:11px;margin-top:2px}}
+.main{{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}}
+video{{height:76vh;aspect-ratio:9/16;border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.6);background:#000}}
 .bar{{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}}
-a,button{{background:#242838;color:#fff;border:1px solid #3c425a;border-radius:10px;padding:8px 14px;text-decoration:none;cursor:pointer;font-weight:600}}
-a:hover,button:hover{{background:#343a52}}</style></head><body>
-<h2 style="margin:0">{title}</h2>
-<video id="v" controls playsinline src="/out/{slug}_preview.mp4"></video>
-<div class="bar">
-<button onclick="v.src='/out/{slug}_preview.mp4';v.play()">Fast Preview (540p)</button>
-<button onclick="v.src='/out/{slug}_1080p.mp4';v.play()">Full HD (1080×1920)</button>
-<a href="/out/{slug}_1080p.mp4" download>Download 1080p MP4</a>
-<a href="/out/{slug}.srt" download>Download SRT</a>
-<a href="/web/index.html" target="_blank">Live 3D WebGL</a>
-</div></body></html>""".encode()
+a,button.btn{{background:#242838;color:#fff;border:1px solid #3c425a;border-radius:10px;padding:8px 14px;text-decoration:none;cursor:pointer;font-weight:600;font-size:13px}}
+a:hover,button.btn:hover{{background:#343a52}}
+</style></head><body>
+<div class="side"><h2>3D Shorts Gallery ({len(eps)} Videos)</h2><div id="list"></div></div>
+<div class="main">
+  <h2 id="title" style="margin:0;text-align:center"></h2>
+  <video id="v" controls playsinline></video>
+  <div class="bar">
+    <button class="btn" onclick="setQ('preview')">Fast Preview (540p)</button>
+    <button class="btn" onclick="setQ('1080p')">Full HD (1080×1920)</button>
+    <a id="dl" download>Download 1080p MP4</a>
+    <a id="srt" download>Download SRT</a>
+    <a id="live" target="_blank">Live 3D WebGL</a>
+  </div>
+</div>
+<script>
+const EPS={eps_json}; let cur=EPS[0], qual='preview';
+const list=document.getElementById('list'), v=document.getElementById('v');
+function load(ep, play=false){{
+  cur=ep;
+  document.getElementById('title').textContent=ep.title;
+  v.src=`/out/${{ep.slug}}_${{qual}}.mp4`;
+  document.getElementById('dl').href=`/out/${{ep.slug}}_1080p.mp4`;
+  document.getElementById('srt').href=`/out/${{ep.slug}}.srt`;
+  document.getElementById('live').href=`/web/index.html?timeline=${{encodeURIComponent(ep.timeline)}}`;
+  document.querySelectorAll('.ep').forEach((b,i)=>b.classList.toggle('act', EPS[i].slug===ep.slug));
+  if(play) v.play().catch(()=>{{}});
+}}
+function setQ(q){{ qual=q; load(cur, true); }}
+EPS.forEach((ep,i)=>{{
+  const b=document.createElement('button'); b.className='ep';
+  b.innerHTML=`<b>${{i+1}}. ${{ep.title}}</b><small>${{ep.slug}}</small>`;
+  b.onclick=()=>load(ep, true);
+  list.appendChild(b);
+}});
+if(cur) load(cur, false);
+</script></body></html>""".encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(html)))
@@ -103,5 +151,5 @@ class ReusableTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
 
 if __name__ == "__main__":
     with ReusableTCPServer(("0.0.0.0", PORT), RangeHandler) as httpd:
-        print(f"Serving preview at http://localhost:{PORT}", flush=True)
+        print(f"Serving gallery preview at http://localhost:{PORT}", flush=True)
         httpd.serve_forever()

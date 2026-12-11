@@ -1,0 +1,46 @@
+{
+  "title": "Why Every Igloo Has a Sunken Entrance Tunnel",
+  "slug": "igloo_dome",
+  "episode": "igloo_dome",
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "voice": { "name": "en-US-AndrewNeural", "rate": "+14%", "pitch": "+0Hz" },
+  "scenes": [
+    {
+      "id": "snow_blizzard",
+      "pad_after": 0.2,
+      "sfx": "wind",
+      "narration": "Build a dome out of packed snow in minus thirty degree wind, and then cut a normal door right in the wall."
+    },
+    {
+      "id": "draft_blast",
+      "pad_after": 0.2,
+      "sfx": "alert",
+      "narration": "Freezing gusts pour straight across the floor, and every drop of your body heat escapes outside."
+    },
+    {
+      "id": "sunken_tunnel",
+      "pad_after": 0.2,
+      "sfx": "wood",
+      "narration": "So Inuit builders dig the entrance tunnel down below the floor, and carve a raised sleeping shelf inside."
+    },
+    {
+      "id": "igloo_card",
+      "pad_after": 0.25,
+      "sfx": "pop",
+      "narration": "Cold air is heavy, so it sinks straight into the entrance pit and gets stuck there. That's a cold trap."
+    },
+    {
+      "id": "warm_dome",
+      "pad_after": 0.2,
+      "sfx": "whoosh",
+      "narration": "Meanwhile, warm air from your body rises into the snow dome, insulated by millions of tiny trapped air pockets."
+    },
+    {
+      "id": "igloo_outro",
+      "pad_after": 0.6,
+      "sfx": "chime",
+      "narration": "It can be minus thirty outside and sixty degrees inside, all because the door drops below the floor."
+    }
+  ]
+}

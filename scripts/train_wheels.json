@@ -1,0 +1,46 @@
+{
+  "title": "Why Every Train Wheel Is a Cone",
+  "slug": "train_wheels",
+  "episode": "train_wheels",
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "voice": { "name": "en-US-AndrewNeural", "rate": "+14%", "pitch": "+0Hz" },
+  "scenes": [
+    {
+      "id": "flat_wheels",
+      "pad_after": 0.2,
+      "sfx": "creak",
+      "narration": "Put flat cylinder wheels on a solid train axle, and they roll great until the track curves."
+    },
+    {
+      "id": "outer_longer",
+      "pad_after": 0.2,
+      "sfx": "alert",
+      "narration": "The outside rail is longer than the inside rail, so locked wheels screech, grind, and jump the track."
+    },
+    {
+      "id": "cone_shape",
+      "pad_after": 0.2,
+      "sfx": "pop",
+      "narration": "So engineers taper every train wheel slightly inward, turning each steel wheel into a cone."
+    },
+    {
+      "id": "cone_card",
+      "pad_after": 0.25,
+      "sfx": "whoosh",
+      "narration": "On a curve, the axle slides slightly outward. Now the outer wheel rides its wider edge, and the inner rides its narrow edge."
+    },
+    {
+      "id": "self_steer",
+      "pad_after": 0.2,
+      "sfx": "whoosh",
+      "narration": "One spin covers more distance on the outside than the inside, steering the train cleanly around the bend."
+    },
+    {
+      "id": "cone_outro",
+      "pad_after": 0.6,
+      "sfx": "chime",
+      "narration": "No steering wheel, no gears. Just clever geometry keeping thousands of tons on two thin strips of steel."
+    }
+  ]
+}

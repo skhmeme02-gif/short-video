@@ -8,8 +8,12 @@ import puppeteer from 'puppeteer-core';
 import { findChrome, CHROME_ARGS } from './chrome.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const OUT = path.join(ROOT, 'build', 'smoke');
+const args = process.argv.slice(2);
+const bIdx = args.indexOf('--build-dir');
+const BUILD_DIR = bIdx >= 0 ? path.resolve(ROOT, args[bIdx + 1]) : path.join(ROOT, 'build');
+const OUT = path.join(BUILD_DIR, 'smoke');
 fs.mkdirSync(OUT, { recursive: true });
+const relTimeline = '/' + path.relative(ROOT, path.join(BUILD_DIR, 'timeline.json')).replace(/\\/g, '/');
 
 const MIME = {
   '.html': 'text/html', '.js': 'application/javascript', '.mjs': 'application/javascript',
@@ -42,7 +46,7 @@ await page.setViewport({ width: 900, height: 1000, deviceScaleFactor: 1 });
 page.on('pageerror', (e) => errors.push('PAGEERROR: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()); });
 
-await page.goto(`http://127.0.0.1:${port}/web/index.html`, { waitUntil: 'networkidle0' });
+await page.goto(`http://127.0.0.1:${port}/web/index.html?timeline=${encodeURIComponent(relTimeline)}`, { waitUntil: 'networkidle0' });
 await page.waitForFunction(() => window.READY === true, { timeout: 30000 });
 const tl = await page.evaluate(() => window.TIMELINE);
 

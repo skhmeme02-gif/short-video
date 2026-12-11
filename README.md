@@ -8,15 +8,26 @@ Designed from the ground up to be **model-agnostic** — including compact local
 
 ---
 
-## Included Demo Episode: *Why Every Rope Bridge Sags in the Middle*
+## Included Episodes (11 Complete 3D Explainers)
 
-A complete 19-scene (`116.8s`, `1080×1920 @ 24 fps`) cel-shaded 3D engineering breakdown explaining why every rope bridge curves down in the middle:
-- Single rope spin & off-center roll diagram
-- Four-rope suspension, plank deck, rope lashings & 3 ft side-gap safety net
-- Rock-edge rope fray (`ROCK` sandpaper inset card) & smooth edge log
-- Canyon funnel wind animation & V-shaped wind ropes
-- High tree tie lever torque vs. base tie + buried rock `anchor`
-- Over-tightened bridge crack, `STRAIGHT` vs `CURVED` tension gauges, hanging-car tension analogy, and `100 ft / 10 ft — the SAG` reveal
+1. **`rope_bridge`** (*Why Every Rope Bridge Sags in the Middle*, 19 scenes, 116.8s) — full-length suspension physics breakdown
+2. **`arch_bridge`** (*Why Every Stone Arch Bridge Needs a Keystone*, 6 scenes)
+3. **`dam_curve`** (*Why Every Giant Dam Curves Upstream*, 6 scenes)
+4. **`train_wheels`** (*Why Every Train Wheel Is a Cone*, 6 scenes)
+5. **`spiral_stair`** (*Why Every Castle Staircase Spirals Clockwise*, 6 scenes)
+6. **`airplane_window`** (*Why Every Airplane Window Is Round*, 6 scenes)
+7. **`igloo_dome`** (*Why Every Igloo Has a Sunken Entrance Tunnel*, 6 scenes)
+8. **`windmill_blades`** (*Why Every Wind Turbine Has Exactly 3 Blades*, 6 scenes)
+9. **`rail_gaps`** (*Why Every Bridge Has Metal Teeth*, 6 scenes)
+10. **`triangle_truss`** (*Why Every Bridge Tower Is Made of Triangles*, 6 scenes)
+11. **`lighthouse_base`** (*Why Every Lighthouse Is Wide at the Bottom*, 6 scenes)
+
+Batch-generate or render any subset of the 10 episodes:
+```bash
+node src/batch.mjs --step tts,audio
+node src/batch.mjs --step smoke
+node src/batch.mjs --step render --only arch_bridge,dam_curve
+```
 
 ---
 

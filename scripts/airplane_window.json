@@ -1,0 +1,46 @@
+{
+  "title": "Why Every Airplane Window Is Round",
+  "slug": "airplane_window",
+  "episode": "airplane_window",
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "voice": { "name": "en-US-AndrewNeural", "rate": "+14%", "pitch": "+0Hz" },
+  "scenes": [
+    {
+      "id": "square_plane",
+      "pad_after": 0.2,
+      "sfx": "whoosh",
+      "narration": "Early jetliners actually had big square windows, just like the ones in your house."
+    },
+    {
+      "id": "cabin_inflate",
+      "pad_after": 0.2,
+      "sfx": "creak",
+      "narration": "High in the sky, the cabin inflates with pressurized air like a giant aluminum balloon every single flight."
+    },
+    {
+      "id": "corner_crack",
+      "pad_after": 0.2,
+      "sfx": "crack",
+      "narration": "All that stretching force has to flow around each window. At a sharp ninety degree corner, stress piles up and rips open a crack."
+    },
+    {
+      "id": "window_card",
+      "pad_after": 0.25,
+      "sfx": "alert",
+      "narration": "A sharp corner concentrates stress up to three times higher than a smooth curve."
+    },
+    {
+      "id": "round_fix",
+      "pad_after": 0.2,
+      "sfx": "pop",
+      "narration": "So engineers rounded every corner into an oval. Now tension glides smoothly around the glass with no weak spot."
+    },
+    {
+      "id": "window_outro",
+      "pad_after": 0.6,
+      "sfx": "chime",
+      "narration": "It isn't for looks. That gentle curve is what keeps the cabin intact miles above the ground."
+    }
+  ]
+}

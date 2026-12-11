@@ -1,0 +1,46 @@
+{
+  "title": "Why Every Giant Dam Curves Upstream",
+  "slug": "dam_curve",
+  "episode": "dam_curve",
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "voice": { "name": "en-US-AndrewNeural", "rate": "+14%", "pitch": "+0Hz" },
+  "scenes": [
+    {
+      "id": "flat_wall",
+      "pad_after": 0.2,
+      "sfx": "whoosh",
+      "narration": "Block a deep canyon river with a straight concrete wall, and at first it looks unstoppable."
+    },
+    {
+      "id": "water_push",
+      "pad_after": 0.2,
+      "sfx": "crack",
+      "narration": "But the deeper water gets, the harder it shoves. Millions of tons push the wall forward until it cracks."
+    },
+    {
+      "id": "curve_in",
+      "pad_after": 0.2,
+      "sfx": "pop",
+      "narration": "So engineers bend the whole dam backward, curving straight into the rushing water."
+    },
+    {
+      "id": "dam_card",
+      "pad_after": 0.25,
+      "sfx": "whoosh",
+      "narration": "It works like a giant stone arch laid on its side. The harder the water pushes, the tighter it wedges."
+    },
+    {
+      "id": "thick_base",
+      "pad_after": 0.2,
+      "sfx": "wood",
+      "narration": "They also make the bottom ten times thicker than the top, right where water pressure peaks."
+    },
+    {
+      "id": "dam_outro",
+      "pad_after": 0.6,
+      "sfx": "chime",
+      "narration": "The canyon walls take the load, and the river literally locks the dam in place."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Why Every Castle Staircase Spirals Clockwise",
+  "slug": "spiral_stair",
+  "episode": "spiral_stair",
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "voice": { "name": "en-US-AndrewNeural", "rate": "+14%", "pitch": "+0Hz" },
+  "scenes": [
+    {
+      "id": "straight_rush",
+      "pad_after": 0.2,
+      "sfx": "whoosh",
+      "narration": "Build a wide straight staircase inside a castle tower, and invaders can charge straight up side by side."
+    },
+    {
+      "id": "tight_spiral",
+      "pad_after": 0.2,
+      "sfx": "wood",
+      "narration": "So medieval builders wrapped steep narrow steps around a thick central stone pillar."
+    },
+    {
+      "id": "clockwise_climb",
+      "pad_after": 0.2,
+      "sfx": "alert",
+      "narration": "And they almost always wound the stairs clockwise going up. That tiny choice turns the tower into a trap."
+    },
+    {
+      "id": "sword_card",
+      "pad_after": 0.25,
+      "sfx": "crack",
+      "narration": "Most soldiers fight right handed. Climbing clockwise jams your sword arm straight into the stone column."
+    },
+    {
+      "id": "defender_edge",
+      "pad_after": 0.2,
+      "sfx": "pop",
+      "narration": "Meanwhile, the defender standing above has the wide outer wall on their right, with full room to swing."
+    },
+    {
+      "id": "spiral_outro",
+      "pad_after": 0.6,
+      "sfx": "chime",
+      "narration": "Even the steps were cut uneven to trip strangers in the dark. Every turn was built for survival."
+    }
+  ]
+}

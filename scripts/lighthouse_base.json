@@ -1,0 +1,46 @@
+{
+  "title": "Why Every Lighthouse Is Wide at the Bottom",
+  "slug": "lighthouse_base",
+  "episode": "lighthouse_base",
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "voice": { "name": "en-US-AndrewNeural", "rate": "+14%", "pitch": "+0Hz" },
+  "scenes": [
+    {
+      "id": "straight_tower",
+      "pad_after": 0.2,
+      "sfx": "whoosh",
+      "narration": "Build a straight stone cylinder on a stormy sea reef, and it looks tough enough for any ocean."
+    },
+    {
+      "id": "wave_slam",
+      "pad_after": 0.2,
+      "sfx": "crack",
+      "narration": "Then a massive storm wave slams flat into the wall. The straight shaft acts like a lever and snaps right off its base."
+    },
+    {
+      "id": "oak_flare",
+      "pad_after": 0.2,
+      "sfx": "pop",
+      "narration": "So engineers copied an oak tree trunk, flaring the stone base outward into a wide sweeping curve."
+    },
+    {
+      "id": "lighthouse_card",
+      "pad_after": 0.25,
+      "sfx": "wind",
+      "narration": "Instead of taking a flat punch, the curved foot curls crashing waves upward, bleeding off their energy into the sky."
+    },
+    {
+      "id": "heavy_gravity",
+      "pad_after": 0.2,
+      "sfx": "wood",
+      "narration": "That wide bottom also drops the center of gravity low, pinning thousands of tons of stone onto the rock."
+    },
+    {
+      "id": "lighthouse_outro",
+      "pad_after": 0.6,
+      "sfx": "chime",
+      "narration": "Even hurricanes can't tip it over. That graceful curve is pure survival geometry."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Why Every Wind Turbine Has Exactly 3 Blades",
+  "slug": "windmill_blades",
+  "episode": "windmill_blades",
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "voice": { "name": "en-US-AndrewNeural", "rate": "+14%", "pitch": "+0Hz" },
+  "scenes": [
+    {
+      "id": "one_blade",
+      "pad_after": 0.2,
+      "sfx": "whoosh",
+      "narration": "Spin a giant wind turbine with just one blade, and it shakes the whole tower like an unbalanced washing machine."
+    },
+    {
+      "id": "two_blades",
+      "pad_after": 0.2,
+      "sfx": "creak",
+      "narration": "Add a second blade, and it looks balanced until the wind shifts and the hub tries to turn."
+    },
+    {
+      "id": "gyro_jerk",
+      "pad_after": 0.2,
+      "sfx": "alert",
+      "narration": "Every time two blades line up vertically, gyroscopic force drops to zero, then slams back when horizontal. The tower shudders."
+    },
+    {
+      "id": "turbine_card",
+      "pad_after": 0.25,
+      "sfx": "pop",
+      "narration": "Add a third blade, and the balance stays perfectly constant at every single angle of the spin."
+    },
+    {
+      "id": "too_many",
+      "pad_after": 0.2,
+      "sfx": "wood",
+      "narration": "Why not six blades? Extra blades steal each other's wind, add massive weight, and cost way more."
+    },
+    {
+      "id": "turbine_outro",
+      "pad_after": 0.6,
+      "sfx": "chime",
+      "narration": "Three is the sweet spot: smooth gyroscopic balance, clean airflow, and maximum power per pound."
+    }
+  ]
+}

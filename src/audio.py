@@ -331,9 +331,10 @@ def build_sfx(total_dur, scenes):
     return sfx
 
 
-def main():
-    tl = json.load(open(os.path.join(BUILD, "timeline.json")))
-    voice_mono = read_wav(os.path.join(BUILD, "voice.wav"))
+def main(build_dir=None):
+    bdir = os.path.abspath(build_dir) if build_dir else BUILD
+    tl = json.load(open(os.path.join(bdir, "timeline.json")))
+    voice_mono = read_wav(os.path.join(bdir, "voice.wav"))
     total_dur = len(voice_mono) / SR
     bgm = build_bgm(total_dur, tl["scenes"])[:len(voice_mono)]
     sfx = build_sfx(total_dur, tl["scenes"])[:len(voice_mono)]
@@ -351,8 +352,8 @@ def main():
     if peak > 0.92:
         mix *= 0.92 / peak
 
-    raw_wav = os.path.join(BUILD, "mix_raw.wav")
-    final_wav = os.path.join(BUILD, "mix.wav")
+    raw_wav = os.path.join(bdir, "mix_raw.wav")
+    final_wav = os.path.join(bdir, "mix.wav")
     write_wav(raw_wav, mix)
 
     # Master to -14 LUFS with true peak ceiling -1.5 dBTP
@@ -361,7 +362,6 @@ def main():
         "-af", "loudnorm=I=-14:TP=-1.5:LRA=9",
         "-ar", str(SR), "-ac", "2", final_wav,
     ], check=True)
-    # Check loudness & peak
     res = subprocess.run(["ffmpeg", "-i", final_wav, "-af", "volumedetect", "-f", "null", "-"],
                          capture_output=True, text=True)
     for line in res.stderr.splitlines():
@@ -371,4 +371,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

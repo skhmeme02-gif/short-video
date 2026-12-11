@@ -180,6 +180,242 @@ export class Overlay {
     if (f.kind === 'rock') this._cardRock(f, age);
     if (f.kind === 'roll') this._cardRoll(f, age);
     if (f.kind === 'gauges') this._cardGauges(f, age);
+    if (f.kind === 'arch_force') this._cardArch(f, age);
+    if (f.kind === 'dam_pressure') this._cardDam(f, age);
+    if (f.kind === 'cone_wheel') this._cardCone(f, age);
+    if (f.kind === 'spiral_sword') this._cardSpiral(f, age);
+    if (f.kind === 'window_stress') this._cardWindow(f, age);
+    if (f.kind === 'igloo_air') this._cardIgloo(f, age);
+    if (f.kind === 'turbine_3') this._cardTurbine(f, age);
+    if (f.kind === 'thermal_gap') this._cardThermal(f, age);
+    if (f.kind === 'truss_shape') this._cardTruss(f, age);
+    if (f.kind === 'lighthouse_wave') this._cardLighthouse(f, age);
+    if (f.draw) f.draw(c, age, w, h);
+  }
+
+  _cardSplit(f, leftLabel, rightLabel, drawLeft, drawRight) {
+    const c = this.ctx, h = f.h, cx = f.w * 0.24;
+    c.strokeStyle = INK; c.lineWidth = 5;
+    c.beginPath(); c.moveTo(0, -h / 2 + 24); c.lineTo(0, h / 2 - 24); c.stroke();
+    c.save(); c.translate(-cx, -16); drawLeft(c); c.restore();
+    c.save(); c.translate(cx, -16); drawRight(c); c.restore();
+    c.font = `700 34px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#e8242f'; c.fillText(leftLabel, -cx, h / 2 - 42);
+    c.fillStyle = '#3cae38'; c.fillText(rightLabel, cx, h / 2 - 42);
+  }
+
+  _cardArch(f, age) {
+    const p = Math.min(1, age / 0.9);
+    this._cardSplit(f, 'FLAT SNAP', 'ARCH SQUEEZE', (c) => {
+      c.fillStyle = '#9c8f84'; c.strokeStyle = INK; c.lineWidth = 5;
+      c.fillRect(-150, -10, 300, 36); c.strokeRect(-150, -10, 300, 36);
+      c.strokeStyle = '#e8242f'; c.lineWidth = 7;
+      c.beginPath(); c.moveTo(0, -10); c.lineTo(-10, 8); c.lineTo(8, 26); c.stroke();
+      this._arrow({ a: { x: 0, y: -115 }, b: { x: 0, y: -16 }, w: 16, color: '#e8242f', t0: 0, dur: 0.4 }, age);
+    }, (c) => {
+      c.strokeStyle = INK; c.lineWidth = 34; c.beginPath(); c.arc(0, 72, 122, Math.PI * 1.12, Math.PI * 1.88); c.stroke();
+      c.strokeStyle = '#c4a67e'; c.lineWidth = 24; c.beginPath(); c.arc(0, 72, 122, Math.PI * 1.12, Math.PI * 1.88); c.stroke();
+      // Keystone highlight
+      c.fillStyle = '#b8f227'; c.strokeStyle = INK; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(-22, -68); c.lineTo(22, -68); c.lineTo(14, -30); c.lineTo(-14, -30); c.closePath(); c.fill(); c.stroke();
+      if (p > 0.3) {
+        this._arrow({ a: { x: -35, y: -42 }, b: { x: -120, y: 24 }, w: 12, color: '#3cae38', t0: 0.25, dur: 0.4 }, age);
+        this._arrow({ a: { x: 35, y: -42 }, b: { x: 120, y: 24 }, w: 12, color: '#3cae38', t0: 0.25, dur: 0.4 }, age);
+      }
+    });
+  }
+
+  _cardDam(f, age) {
+    this._cardSplit(f, 'FLAT BOWS', 'CURVE LOCKS', (c) => {
+      // top-down flat wall bowing
+      c.fillStyle = '#6fc3cf'; c.fillRect(-150, -105, 300, 95);
+      c.fillStyle = '#9b8a7b'; c.strokeStyle = INK; c.lineWidth = 5;
+      c.fillRect(-165, -110, 35, 190); c.strokeRect(-165, -110, 35, 190);
+      c.fillRect(130, -110, 35, 190); c.strokeRect(130, -110, 35, 190);
+      const bow = Math.min(1, age / 1.0) * 32;
+      c.strokeStyle = INK; c.lineWidth = 24; c.beginPath(); c.moveTo(-130, -8); c.quadraticCurveTo(0, -8 + bow, 130, -8); c.stroke();
+      c.strokeStyle = '#d4cbb8'; c.lineWidth = 14; c.beginPath(); c.moveTo(-130, -8); c.quadraticCurveTo(0, -8 + bow, 130, -8); c.stroke();
+      this._arrow({ a: { x: 0, y: -95 }, b: { x: 0, y: -22 }, w: 14, color: '#e8242f', t0: 0.1, dur: 0.4 }, age);
+    }, (c) => {
+      c.fillStyle = '#6fc3cf'; c.fillRect(-150, -105, 300, 95);
+      c.fillStyle = '#9b8a7b'; c.strokeStyle = INK; c.lineWidth = 5;
+      c.fillRect(-165, -110, 35, 190); c.strokeRect(-165, -110, 35, 190);
+      c.fillRect(130, -110, 35, 190); c.strokeRect(130, -110, 35, 190);
+      c.strokeStyle = INK; c.lineWidth = 24; c.beginPath(); c.moveTo(-130, 12); c.quadraticCurveTo(0, -68, 130, 12); c.stroke();
+      c.strokeStyle = '#b8f227'; c.lineWidth = 14; c.beginPath(); c.moveTo(-130, 12); c.quadraticCurveTo(0, -68, 130, 12); c.stroke();
+      this._arrow({ a: { x: -30, y: -20 }, b: { x: -125, y: 12 }, w: 11, color: '#3cae38', t0: 0.25, dur: 0.4 }, age);
+      this._arrow({ a: { x: 30, y: -20 }, b: { x: 125, y: 12 }, w: 11, color: '#3cae38', t0: 0.25, dur: 0.4 }, age);
+    });
+  }
+
+  _cardCone(f, age) {
+    const shift = Math.sin(Math.min(1, age / 1.1) * Math.PI * 0.5) * 26;
+    this._cardSplit(f, 'SAME SIZE', 'CONE STEERS', (c) => {
+      c.fillStyle = '#7e8a96'; c.strokeStyle = INK; c.lineWidth = 5;
+      c.fillRect(-125, -40, 44, 86); c.strokeRect(-125, -40, 44, 86);
+      c.fillRect(81, -40, 44, 86); c.strokeRect(81, -40, 44, 86);
+      c.fillStyle = '#555'; c.fillRect(-81, -8, 162, 18); c.strokeRect(-81, -8, 162, 18);
+      c.fillStyle = '#e8242f'; c.font = `700 28px ${FONT}`; c.textAlign = 'center';
+      c.fillText('SKIDS ON TURN', 0, 82);
+    }, (c) => {
+      c.save(); c.translate(shift, 0);
+      c.fillStyle = '#7e8a96'; c.strokeStyle = INK; c.lineWidth = 5;
+      // Left wheel (outer = big radius at rail)
+      c.beginPath(); c.moveTo(-130, -52); c.lineTo(-76, -30); c.lineTo(-76, 30); c.lineTo(-130, 52); c.closePath(); c.fill(); c.stroke();
+      // Right wheel (inner = small radius at rail)
+      c.beginPath(); c.moveTo(76, -30); c.lineTo(130, -52); c.lineTo(130, 52); c.lineTo(76, 30); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#555'; c.fillRect(-76, -8, 152, 18); c.strokeRect(-76, -8, 152, 18);
+      c.restore();
+      // Fixed rails
+      c.fillStyle = '#b8f227'; c.strokeStyle = INK; c.lineWidth = 4;
+      for (const rx of [-92, 92]) { c.fillRect(rx - 10, 56, 20, 22); c.strokeRect(rx - 10, 56, 20, 22); }
+      c.fillStyle = '#3cae38'; c.font = `700 24px ${FONT}`; c.textAlign = 'center';
+      c.fillText('BIG R', -92, -74); c.fillText('SMALL R', 92, -74);
+    });
+  }
+
+  _cardSpiral(f, age) {
+    const c = this.ctx, swing = Math.sin(age * 4) * 0.35;
+    // Top-down clockwise stairwell
+    c.fillStyle = '#d4cbb8'; c.strokeStyle = INK; c.lineWidth = 7;
+    c.beginPath(); c.arc(0, -10, 145, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.strokeStyle = '#9c8f84'; c.lineWidth = 3;
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      c.beginPath(); c.moveTo(Math.cos(a) * 44, -10 + Math.sin(a) * 44); c.lineTo(Math.cos(a) * 145, -10 + Math.sin(a) * 145); c.stroke();
+    }
+    // Central pillar
+    c.fillStyle = '#8b7d70'; c.strokeStyle = INK; c.lineWidth = 6;
+    c.beginPath(); c.arc(0, -10, 44, 0, Math.PI * 2); c.fill(); c.stroke();
+    // Attacker (bottom, climbing clockwise -> right arm hits pillar!)
+    c.fillStyle = '#e8242f'; c.beginPath(); c.arc(-78, 52, 20, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.strokeStyle = '#e8242f'; c.lineWidth = 8; c.beginPath(); c.moveTo(-64, 42); c.lineTo(-34, 14); c.stroke();
+    this._cross({ x: -34, y: 14, t0: 0 }, age + 0.5);
+    // Defender (top, wide open right arm!)
+    c.fillStyle = '#3cae38'; c.beginPath(); c.arc(76, -68, 20, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.strokeStyle = '#3cae38'; c.lineWidth = 8; c.beginPath();
+    c.moveTo(86, -54); c.lineTo(86 + Math.cos(0.6 + swing) * 58, -54 + Math.sin(0.6 + swing) * 58); c.stroke();
+    c.fillStyle = '#3cae38'; c.font = `700 30px ${FONT}`; c.textAlign = 'center';
+    c.fillText('DEFENDER OPEN', 135, -140);
+    c.fillStyle = '#e8242f'; c.fillText('PILLAR BLOCKS', -135, 130);
+  }
+
+  _cardWindow(f, age) {
+    const pulse = 0.6 + 0.4 * Math.sin(age * 9);
+    this._cardSplit(f, 'CORNER CRACKS', 'SMOOTH FLOW', (c) => {
+      c.fillStyle = '#a9d6e5'; c.strokeStyle = INK; c.lineWidth = 7;
+      c.fillRect(-75, -75, 150, 150); c.strokeRect(-75, -75, 150, 150);
+      // Stress lines crowding corner
+      c.strokeStyle = '#e8242f'; c.lineWidth = 4;
+      for (const dy of [-25, 0, 25]) {
+        c.beginPath(); c.moveTo(-145, dy); c.quadraticCurveTo(-82, -82, 0, -95 + dy * 0.25); c.stroke();
+      }
+      c.fillStyle = `rgba(232,36,47,${pulse})`;
+      c.beginPath(); c.arc(-75, -75, 22, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = INK; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(-75, -75); c.lineTo(-105, -108); c.lineTo(-125, -100); c.stroke();
+    }, (c) => {
+      c.fillStyle = '#a9d6e5'; c.strokeStyle = INK; c.lineWidth = 7;
+      c.beginPath(); c.roundRect(-75, -75, 150, 150, 56); c.fill(); c.stroke();
+      c.strokeStyle = '#3cae38'; c.lineWidth = 5;
+      for (const r of [94, 112]) {
+        c.beginPath(); c.roundRect(-r, -r, r * 2, r * 2, r * 0.75); c.stroke();
+      }
+    });
+  }
+
+  _cardIgloo(f, age) {
+    const c = this.ctx;
+    // Snow ground & sunken pit
+    c.fillStyle = '#d9ecf7'; c.strokeStyle = INK; c.lineWidth = 6;
+    c.beginPath(); c.moveTo(-250, 40); c.lineTo(-120, 40); c.lineTo(-120, 110); c.lineTo(15, 110); c.lineTo(15, 18); c.lineTo(250, 18); c.lineTo(250, 145); c.lineTo(-250, 145); c.closePath(); c.fill(); c.stroke();
+    // Dome outline
+    c.beginPath(); c.arc(95, 18, 130, Math.PI, 0); c.stroke();
+    // Blue cold pool in sunken pit
+    c.fillStyle = 'rgba(72,168,235,0.55)'; c.fillRect(-117, 45, 129, 62);
+    // Warm orange dome air
+    c.fillStyle = 'rgba(255,152,58,0.42)';
+    c.beginPath(); c.arc(95, 18, 124, Math.PI, 0); c.fill();
+    // Animated convection arrows
+    const bob = Math.sin(age * 4) * 8;
+    this._arrow({ a: { x: 95, y: 8 + bob }, b: { x: 95, y: -76 + bob }, w: 14, color: '#ff7a12', t0: 0, dur: 0.4 }, age);
+    this._arrow({ a: { x: -165, y: 15 }, b: { x: -65, y: 78 }, w: 14, color: '#2f8ae0', t0: 0.1, dur: 0.4 }, age);
+    c.font = `700 32px ${FONT}`; c.textAlign = 'center';
+    c.fillStyle = '#246fb8'; c.fillText('COLD SINKS', -60, 134);
+    c.fillStyle = '#d95b00'; c.fillText('WARM RISES', 98, -118);
+  }
+
+  _cardTurbine(f, age) {
+    this._cardSplit(f, '2 BLADES JERK', '3 BLADES SMOOTH', (c) => {
+      const a = age * 3.4;
+      const wob = Math.sin(a * 2) * 14;
+      c.save(); c.translate(wob, -10); c.rotate(a);
+      c.fillStyle = '#e8242f'; c.strokeStyle = INK; c.lineWidth = 5;
+      for (let i = 0; i < 2; i++) { c.rotate(Math.PI); c.beginPath(); c.roundRect(-10, 0, 20, 95, 8); c.fill(); c.stroke(); }
+      c.restore();
+      c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 5; c.beginPath(); c.arc(wob, -10, 16, 0, 7); c.fill(); c.stroke();
+    }, (c) => {
+      const a = age * 3.4;
+      c.save(); c.translate(0, -10); c.rotate(a);
+      c.fillStyle = '#3cae38'; c.strokeStyle = INK; c.lineWidth = 5;
+      for (let i = 0; i < 3; i++) { c.rotate((Math.PI * 2) / 3); c.beginPath(); c.roundRect(-10, 0, 20, 95, 8); c.fill(); c.stroke(); }
+      c.restore();
+      c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 5; c.beginPath(); c.arc(0, -10, 16, 0, 7); c.fill(); c.stroke();
+    });
+  }
+
+  _cardThermal(f, age) {
+    const exp = 0.5 + 0.5 * Math.sin(age * 2.6);
+    this._cardSplit(f, 'NO GAP BUCKLES', 'TEETH GLIDE', (c) => {
+      const lift = exp * 48;
+      c.strokeStyle = INK; c.lineWidth = 22; c.beginPath(); c.moveTo(-145, 25); c.lineTo(0, 25 - lift); c.lineTo(145, 25); c.stroke();
+      c.strokeStyle = '#e8242f'; c.lineWidth = 12; c.beginPath(); c.moveTo(-145, 25); c.lineTo(0, 25 - lift); c.lineTo(145, 25); c.stroke();
+      c.fillStyle = '#ff6d1f'; c.font = `700 30px ${FONT}`; c.textAlign = 'center'; c.fillText('100°F HEAT', 0, -78);
+    }, (c) => {
+      const gap = (1 - exp) * 32;
+      c.fillStyle = '#7e8a96'; c.strokeStyle = INK; c.lineWidth = 5;
+      c.fillRect(-150, -25, 118 - gap / 2, 70); c.strokeRect(-150, -25, 118 - gap / 2, 70);
+      c.fillRect(32 + gap / 2, -25, 118 - gap / 2, 70); c.strokeRect(32 + gap / 2, -25, 118 - gap / 2, 70);
+      c.fillStyle = '#b8f227';
+      for (const y of [-16, 12, 36]) {
+        c.fillRect(-36 - gap / 2, y, 42, 11); c.strokeRect(-36 - gap / 2, y, 42, 11);
+        c.fillRect(-6 + gap / 2, y - 10, 42, 11); c.strokeRect(-6 + gap / 2, y - 10, 42, 11);
+      }
+    });
+  }
+
+  _cardTruss(f, age) {
+    const skew = Math.min(1, age / 1.1) * 56;
+    this._cardSplit(f, 'SQUARE FOLDS', 'TRIANGLE LOCKS', (c) => {
+      c.strokeStyle = INK; c.lineWidth = 18;
+      c.beginPath(); c.moveTo(-75, 65); c.lineTo(-75 + skew, -65); c.lineTo(75 + skew, -65); c.lineTo(75, 65); c.closePath(); c.stroke();
+      c.strokeStyle = '#e8242f'; c.lineWidth = 9;
+      c.beginPath(); c.moveTo(-75, 65); c.lineTo(-75 + skew, -65); c.lineTo(75 + skew, -65); c.lineTo(75, 65); c.closePath(); c.stroke();
+      this._arrow({ a: { x: -155, y: -65 }, b: { x: -85 + skew * 0.4, y: -65 }, w: 12, color: '#e8242f', t0: 0, dur: 0.35 }, age);
+    }, (c) => {
+      c.strokeStyle = INK; c.lineWidth = 18;
+      c.beginPath(); c.moveTo(-75, 65); c.lineTo(-75, -65); c.lineTo(75, -65); c.lineTo(75, 65); c.closePath(); c.moveTo(-75, 65); c.lineTo(75, -65); c.stroke();
+      c.strokeStyle = '#3cae38'; c.lineWidth = 9;
+      c.beginPath(); c.moveTo(-75, 65); c.lineTo(-75, -65); c.lineTo(75, -65); c.lineTo(75, 65); c.closePath(); c.stroke();
+      c.strokeStyle = '#b8f227'; c.lineWidth = 10;
+      c.beginPath(); c.moveTo(-75, 65); c.lineTo(75, -65); c.stroke();
+      this._arrow({ a: { x: -155, y: -65 }, b: { x: -90, y: -65 }, w: 12, color: '#3cae38', t0: 0, dur: 0.35 }, age);
+    });
+  }
+
+  _cardLighthouse(f, age) {
+    const tip = Math.min(1, age / 1.0) * 0.32;
+    this._cardSplit(f, 'STRAIGHT TIPS', 'FLARE DEFLECTS', (c) => {
+      c.save(); c.translate(0, 82); c.rotate(tip);
+      c.fillStyle = '#e8dfd1'; c.strokeStyle = INK; c.lineWidth = 6;
+      c.fillRect(-32, -165, 64, 165); c.strokeRect(-32, -165, 64, 165);
+      c.restore();
+      this._arrow({ a: { x: -145, y: 18 }, b: { x: -42, y: 18 }, w: 14, color: '#2f8ae0', t0: 0, dur: 0.4 }, age);
+    }, (c) => {
+      c.fillStyle = '#e8dfd1'; c.strokeStyle = INK; c.lineWidth = 6;
+      c.beginPath(); c.moveTo(-26, -82); c.lineTo(26, -82); c.quadraticCurveTo(34, 30, 82, 82); c.lineTo(-82, 82); c.quadraticCurveTo(-34, 30, -26, -82); c.closePath(); c.fill(); c.stroke();
+      this._curl({ x: -92, y: 12, r: 58, a0: 1.9, a1: 0.1, ccw: true, w: 11, color: '#2f8ae0', t0: 0.1 }, age);
+    });
   }
 
   _cardRock(f, age) {
@@ -270,17 +506,27 @@ export class Overlay {
     if (s <= 0) return;
     c.translate(f.x, f.y); c.scale(s, s);
     c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
-    c.font = `800 190px ${FONT}`;
-    const bigW = c.measureText(f.big).width;
-    c.font = `800 80px ${FONT}`;
-    const smW = c.measureText(f.small + ' ').width;
+    let bigFs = 186, smFs = 78;
+    c.font = `800 ${bigFs}px ${FONT}`;
+    let bigW = c.measureText(f.big).width;
+    c.font = `800 ${smFs}px ${FONT}`;
+    let smW = c.measureText(f.small + ' ').width;
+    const maxW = 920;
+    if (bigW + smW > maxW) {
+      const k = maxW / (bigW + smW);
+      bigFs = Math.round(bigFs * k);
+      smFs = Math.round(smFs * k);
+      c.font = `800 ${bigFs}px ${FONT}`; bigW = c.measureText(f.big).width;
+      c.font = `800 ${smFs}px ${FONT}`; smW = c.measureText(f.small + ' ').width;
+    }
     const x0 = -(bigW + smW) / 2;
     c.textAlign = 'left';
-    c.lineWidth = 16; c.strokeStyle = INK; c.strokeText(f.small, x0, 0);
+    c.font = `800 ${smFs}px ${FONT}`;
+    c.lineWidth = Math.max(10, Math.round(smFs * 0.2)); c.strokeStyle = INK; c.strokeText(f.small, x0, 0);
     c.fillStyle = '#ff8a1f'; c.fillText(f.small, x0, 0);
-    c.font = `800 190px ${FONT}`;
-    c.lineWidth = 22; c.strokeText(f.big, x0 + smW, 0);
-    const g = c.createLinearGradient(0, -150, 0, 0); g.addColorStop(0, '#ffc021'); g.addColorStop(1, '#ff7a12');
+    c.font = `800 ${bigFs}px ${FONT}`;
+    c.lineWidth = Math.max(14, Math.round(bigFs * 0.13)); c.strokeText(f.big, x0 + smW, 0);
+    const g = c.createLinearGradient(0, -bigFs * 0.8, 0, 0); g.addColorStop(0, '#ffc021'); g.addColorStop(1, '#ff7a12');
     c.fillStyle = g; c.fillText(f.big, x0 + smW, 0);
   }
 

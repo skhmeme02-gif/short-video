@@ -1,7 +1,5 @@
 import * as THREE from 'three';
-import { World } from './world.js';
 import { Overlay, buildChunks, W as OW, H as OH } from './overlay.js';
-import { SCENES, ORDER, defaults } from './scenes.js';
 
 const params = new URLSearchParams(location.search);
 const RW = Math.round(540 * (Number(params.get('scale')) || 1));
@@ -11,6 +9,7 @@ const CW = Math.round(OW * CS), CH = Math.round(OH * CS);
 
 const AA = params.get('aa') !== '0';
 const SHADOW = params.get('shadow') !== '0';
+const TIMELINE_URL = params.get('timeline') || '/build/timeline.json';
 
 const renderer = new THREE.WebGLRenderer({ antialias: AA, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
@@ -22,7 +21,8 @@ renderer.shadowMap.type = THREE.BasicShadowMap;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-const SKY = new THREE.Color('#dfe5cc'), SKY_WARM = new THREE.Color('#f5c6a5');
+let SKY = new THREE.Color('#dfe5cc');
+const SKY_WARM = new THREE.Color('#f5c6a5');
 scene.background = SKY.clone();
 scene.fog = new THREE.Fog(SKY.clone(), 42, 165);
 const camera = new THREE.PerspectiveCamera(50, 9 / 16, 0.05, 400);
@@ -38,13 +38,14 @@ sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
 scene.add(sun, sun.target);
 const SUN_DIR = new THREE.Vector3(-0.45, 1, 0.55).normalize();
 
-const world = new World(scene);
 const comp = document.createElement('canvas');
 comp.width = CW; comp.height = CH;
 const cctx = comp.getContext('2d');
 const overlay = new Overlay(cctx);
 
-let TL = null, chunks = [];
+let TL = null, chunks = [], mode = 'rope_bridge';
+let ropeWorld = null, ropeScenes = null, ropeOrder = null, ropeDefaults = null;
+let episodeMod = null;
 
 function project(v) {
   const p = v.clone().project(camera);
@@ -56,20 +57,23 @@ function frame(t) {
   while (i < TL.scenes.length - 1 && t >= TL.scenes[i + 1].start) i++;
   const S = TL.scenes[i];
   const u = t - S.start;
-  const st = world.reset();
-  const orderIdx = ORDER.indexOf(S.id);
-  defaults(orderIdx >= 0 ? orderIdx : i, st);
+  let warm = 0;
+
   const ctx = {
-    t, u, d: S.dur, W: world, st, fx: [], shake: 0,
+    t, u, d: S.dur, sceneId: S.id, sceneIdx: i, fx: [], shake: 0, warm: 0, fov: 50,
     camPos: new THREE.Vector3(), camTarget: new THREE.Vector3(),
-    setCam: (pos, target) => {
+    setCam: (pos, target, fov = 50) => {
       ctx.camPos.copy(pos);
       ctx.camTarget.copy(target);
+      ctx.fov = fov;
+      if (Math.abs(camera.fov - fov) > 0.01) {
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
+      }
       camera.position.copy(pos);
       camera.lookAt(target);
       camera.updateMatrixWorld(true);
     },
-    hk: (p) => world.hiker.pose(p),
     T: (local) => S.start + local,
     wt: (word, nth = 0, fb = 0) => {
       let n = 0;
@@ -78,18 +82,34 @@ function frame(t) {
     },
     P: (v) => project(v),
   };
-  world.hiker.pose({ visible: false });
-  const sceneFn = SCENES[S.id] || SCENES[ORDER[i]];
-  if (!sceneFn) throw new Error(`No scene handler registered in web/scenes.js for scene id "${S.id}"`);
-  sceneFn(ctx);
-  world.apply(t);
 
+  if (mode === 'rope_bridge') {
+    const st = ropeWorld.reset();
+    const orderIdx = ropeOrder.indexOf(S.id);
+    ropeDefaults(orderIdx >= 0 ? orderIdx : i, st);
+    ctx.W = ropeWorld;
+    ctx.st = st;
+    ctx.hk = (p) => ropeWorld.hiker.pose(p);
+    ropeWorld.hiker.pose({ visible: false });
+    const sceneFn = ropeScenes[S.id] || ropeScenes[ropeOrder[i]];
+    if (!sceneFn) throw new Error(`No scene handler registered in web/scenes.js for scene id "${S.id}"`);
+    sceneFn(ctx);
+    ropeWorld.apply(t);
+    warm = st.warm || 0;
+  } else {
+    episodeMod.update(ctx);
+    warm = ctx.warm || 0;
+  }
+
+  if (Math.abs(camera.fov - ctx.fov) > 0.01) {
+    camera.fov = ctx.fov;
+    camera.updateProjectionMatrix();
+  }
   camera.position.copy(ctx.camPos);
   if (ctx.shake) camera.position.add(new THREE.Vector3(Math.sin(t * 91) * ctx.shake, Math.sin(t * 77) * ctx.shake, 0));
   camera.lookAt(ctx.camTarget);
   camera.updateMatrixWorld(true);
 
-  const warm = st.warm || 0;
   scene.background.copy(SKY).lerp(SKY_WARM, warm);
   scene.fog.color.copy(scene.background);
   sun.color.set('#fff3dc').lerp(new THREE.Color('#ffc58f'), warm);
@@ -98,7 +118,7 @@ function frame(t) {
   sun.target.position.copy(ctx.camTarget);
   sun.position.copy(ctx.camTarget).addScaledVector(SUN_DIR, 50);
   const dist = ctx.camPos.distanceTo(ctx.camTarget);
-  const ext = Math.min(60, Math.max(12, dist * 0.9));
+  const ext = Math.min(60, Math.max(10, dist * 0.9));
   sc.left = sc.bottom = -ext; sc.right = sc.top = ext; sc.updateProjectionMatrix();
 
   renderer.render(scene, camera);
@@ -117,7 +137,29 @@ window.renderFrame = (t, q = 0.9) => { frame(t); return comp.toDataURL('image/jp
 window.showFrame = (t) => { frame(t); };
 
 (async () => {
-  TL = await (await fetch('/build/timeline.json')).json();
+  TL = await (await fetch(TIMELINE_URL)).json();
+  const ep = params.get('episode') || TL.episode || 'rope_bridge';
+  if (ep === 'rope_bridge') {
+    mode = 'rope_bridge';
+    const [wMod, sMod] = await Promise.all([import('./world.js'), import('./scenes.js')]);
+    ropeWorld = new wMod.World(scene);
+    ropeScenes = sMod.SCENES;
+    ropeOrder = sMod.ORDER;
+    ropeDefaults = sMod.defaults;
+  } else {
+    mode = 'episode';
+    const mod = await import(`./episodes/${ep}.js`);
+    episodeMod = mod.createEpisode(scene);
+    if (episodeMod.sky) {
+      SKY = new THREE.Color(episodeMod.sky);
+      scene.background.copy(SKY);
+      scene.fog.color.copy(SKY);
+    }
+    if (episodeMod.fog) {
+      scene.fog.near = episodeMod.fog[0];
+      scene.fog.far = episodeMod.fog[1];
+    }
+  }
   const words = TL.scenes.flatMap((s) => s.words);
   chunks = buildChunks(words);
   await document.fonts.load('700 80px "PoppinsB"');

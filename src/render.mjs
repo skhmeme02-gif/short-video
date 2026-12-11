@@ -12,19 +12,20 @@ import puppeteer from 'puppeteer-core';
 import { findChrome, CHROME_ARGS } from './chrome.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const BUILD = path.join(ROOT, 'build');
+const args = process.argv.slice(2);
+const argVal = (k, fb) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : fb; };
+const BUILD = path.resolve(ROOT, argVal('--build-dir', 'build'));
 const OUT = path.join(ROOT, 'out');
 const SEG_DIR = path.join(BUILD, 'segs');
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(SEG_DIR, { recursive: true });
+const relTimeline = '/' + path.relative(ROOT, path.join(BUILD, 'timeline.json')).replace(/\\/g, '/');
 
-const args = process.argv.slice(2);
-const argVal = (k, fb) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : fb; };
 const RUN_ALL = args.includes('--all') || (!args.includes('--run') && !args.includes('--mux'));
-const TOTAL_CHUNKS = Number(argVal('--chunks', 4));
+const TOTAL_CHUNKS = Number(argVal('--chunks', 2));
 const RUN_LIST = argVal('--run', '');
 const DO_MUX = args.includes('--mux') || RUN_ALL;
-const WEBGL_SCALE = Number(process.env.WEBGL_SCALE || 0.80);
+const WEBGL_SCALE = Number(process.env.WEBGL_SCALE || 0.85);
 const COMP_SCALE = Number(process.env.COMP_SCALE || 0.6667);
 
 const MIME = {
@@ -87,7 +88,7 @@ async function renderSegment(chunkId, port, fps, resW, resH, startFrame, endFram
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
 
-  await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${WEBGL_SCALE}&compScale=${COMP_SCALE}`, { waitUntil: 'networkidle0' });
+  await page.goto(`http://127.0.0.1:${port}/web/index.html?scale=${WEBGL_SCALE}&compScale=${COMP_SCALE}&timeline=${encodeURIComponent(relTimeline)}`, { waitUntil: 'networkidle0' });
   await page.waitForFunction(() => window.READY === true, { timeout: 45000 });
 
   const tmpPath = segPath + '.tmp.mp4';
