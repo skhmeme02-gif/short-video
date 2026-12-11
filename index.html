@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3D Engineering Shorts — Blender 4.0 + 11 Videos (1080×1920 HD)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f1117;color:#eef1f7;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+header{padding:16px 20px;border-bottom:1px solid #232838;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#151822}
+header h1{margin:0;font-size:18px;color:#ffd21f}
+header a{color:#b8f227;text-decoration:none;font-size:13px;font-weight:600}
+.wrap{display:flex;flex-direction:column;gap:20px;max-width:1200px;margin:0 auto;padding:18px}
+@media(min-width:860px){.wrap{flex-direction:row;align-items:flex-start}}
+.player{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;background:#171b26;border:1px solid #262c3d;border-radius:16px;padding:18px}
+.player h2{margin:0;font-size:18px;text-align:center}
+video{width:min(100%,380px);aspect-ratio:9/16;border-radius:14px;background:#000;box-shadow:0 16px 44px rgba(0,0,0,.6)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{background:#24293a;color:#fff;border:1px solid #3a4159;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover,.btn.on{background:#313954;border-color:#b8f227}
+.list{width:100%;display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:860px){.list{width:360px}}
+.card{display:flex;gap:10px;align-items:center;background:#171b26;border:1px solid #262c3d;border-radius:12px;padding:10px 12px;cursor:pointer;color:#eef;text-align:left}
+.card:hover,.card.act{background:#23293c;border-color:#b8f227}
+.num{width:28px;height:28px;border-radius:8px;background:#272d42;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#ffd21f;flex-shrink:0}
+.meta b{display:block;font-size:14px;line-height:1.25}
+.meta small{color:#9aa4ba;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>3D Engineering Shorts — Blender 4.0 + 11 Videos</h1>
+  <a href="https://github.com/skhmeme02-gif/short-video" target="_blank">View Source Code on GitHub →</a>
+</header>
+<div class="wrap">
+  <div class="player">
+    <h2 id="title"></h2>
+    <video id="v" controls playsinline preload="metadata"></video>
+    <div class="bar">
+      <button id="qPrev" class="btn on" onclick="setQ('preview')">Fast Stream (540p)</button>
+      <button id="qHd" class="btn" onclick="setQ('1080p')">Full HD (1080×1920)</button>
+      <a id="dl" class="btn" download>Download 1080p MP4</a>
+      <a id="srt" class="btn" download>Download SRT</a>
+    </div>
+  </div>
+  <div id="list" class="list"></div>
+</div>
+<script>
+const EPS = [
+  { slug: 'arch_bridge_blender', title: '★ BLENDER 4.0 EDITION: Why Every Stone Arch Bridge Needs a Keystone', dur: '25.5s' },
+  { slug: 'arch_bridge',     title: 'Why Every Stone Arch Bridge Needs a Keystone', dur: '25.5s' },
+  { slug: 'dam_curve',       title: 'Why Every Giant Dam Curves Upstream', dur: '27.0s' },
+  { slug: 'train_wheels',    title: 'Why Every Train Wheel Is a Cone', dur: '31.8s' },
+  { slug: 'spiral_stair',    title: 'Why Every Castle Staircase Spirals Clockwise', dur: '29.8s' },
+  { slug: 'airplane_window', title: 'Why Every Airplane Window Is Round', dur: '30.3s' },
+  { slug: 'igloo_dome',      title: 'Why Every Igloo Has a Sunken Entrance Tunnel', dur: '31.5s' },
+  { slug: 'windmill_blades', title: 'Why Every Wind Turbine Has Exactly 3 Blades', dur: '32.5s' },
+  { slug: 'rail_gaps',       title: 'Why Every Bridge Has Metal Teeth', dur: '32.9s' },
+  { slug: 'triangle_truss',  title: 'Why Every Bridge Tower Is Made of Triangles', dur: '31.7s' },
+  { slug: 'lighthouse_base', title: 'Why Every Lighthouse Is Wide at the Bottom', dur: '31.0s' },
+  { slug: 'rope_bridge',     title: 'Why Every Rope Bridge Sags in the Middle (Original Clone)', dur: '116.8s' },
+];
+let cur = EPS[0], qual = 'preview';
+const v = document.getElementById('v'), list = document.getElementById('list');
+function load(ep, play = false) {
+  cur = ep;
+  document.getElementById('title').textContent = ep.title;
+  v.src = `./${ep.slug}_${qual}.mp4?v=3`;
+  document.getElementById('dl').href = `./${ep.slug}_1080p.mp4?v=3`;
+  document.getElementById('srt').href = `./${ep.slug}.srt`;
+  document.getElementById('qPrev').classList.toggle('on', qual === 'preview');
+  document.getElementById('qHd').classList.toggle('on', qual === '1080p');
+  document.querySelectorAll('.card').forEach((b, i) => b.classList.toggle('act', EPS[i].slug === ep.slug));
+  if (play) v.play().catch(() => {});
+}
+function setQ(q) { qual = q; load(cur, true); }
+EPS.forEach((ep, i) => {
+  const b = document.createElement('button'); b.className = 'card';
+  b.innerHTML = `<div class="num">${i + 1}</div><div class="meta"><b>${ep.title}</b><small>${ep.slug} · ${ep.dur} · 1080×1920</small></div>`;
+  b.onclick = () => load(ep, true);
+  list.appendChild(b);
+});
+load(cur, false);
+</script>
+</body>
+</html>
